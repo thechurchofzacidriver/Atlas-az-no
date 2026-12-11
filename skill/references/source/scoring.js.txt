@@ -1,0 +1,15 @@
+const CRIT=["R","E","A","F","V"];
+function scoreRows(){const out=[];for(const id in S.scores)for(const ph in S.scores[id]){const s=S.scores[id][ph];out.push({id,photo:ph,...s})}return out}
+function promptAvg(id){const ph=S.scores[id];if(!ph)return null;const vals=[];let minRE=9;for(const k in ph){const s=ph[k];const v=CRIT.map(c=>s[c]).filter(x=>x);if(v.length)vals.push(v.reduce((a,b)=>a+b,0)/v.length);if(s.R)minRE=Math.min(minRE,s.R);if(s.E)minRE=Math.min(minRE,s.E)}
+  if(!vals.length)return null;const avg=vals.reduce((a,b)=>a+b,0)/vals.length;return {avg,pass:avg>=3.5&&minRE>=3}}
+const isScored=id=>!!promptAvg(id);
+const FEAT=["01.04","02.07","03.04","04.07","05.03","06.07","06.10","07.08","08.07","09.03","10.01","10.02","11.03","11.08","12.05","13.01","14.06","14.07","15.06","16.01","16.02","17.05","18.10","19.06","20.03","21.03","22.08","23.05","24.10","25.05","26.02","27.08","28.04","29.01","29.06","30.07","31.07","32.08","33.02","34.01","35.10","36.10","37.08","38.06","39.04","40.02","41.02","42.02","43.04","44.10","45.02","46.06","47.03","48.02","49.04","50.04"];const isFeat=id=>FEAT.includes(id);
+function potdId(){const d=new Date();const n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return FEAT[n%FEAT.length]}
+function viralNow(p){const v=+(S.hits[p.id]||0);return Math.min(100,p.viral+(v>0?Math.round(Math.log10(v+1)*10):0))}
+
+/* ---------- reference-type filter ---------- */
+function refOK(p){switch(S.ref){case "face":case "half":case "full":return p.fmt!=="scene";case "bald":return !p.needs.includes("hair");case "scene":return p.fmt==="scene";default:return true}}
+
+/* ===== Character Workshop + Character Sheet (app 1.3, phase 1) =====
+   Injected by tools/app.py at the BUILDER marker in template.html. Self-contained: vocabulary, compiler, UI, CSS, events.
+   Vocabulary lines: "english phrase|فارسی|group|extra" (extra = peak for emotions, "e2" for styles that allow sculpted eyes). */

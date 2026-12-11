@@ -1,0 +1,455 @@
+const BP={id:"B",cat:"B",gag:""};
+const bv=k=>S.bld.v[k], bc=k=>(S.bld.c[k]||"").trim();
+const bArr=k=>{const x=bv(k);return x==null?[]:Array.isArray(x)?x:[x]};
+let bPh=k=>{const m=BMK[k],cu=bc(k);if(cu)return [cu];return bArr(k).map(i=>m.o[i]&&m.o[i].en).filter(Boolean)};
+const bOne=k=>bPh(k)[0]||"";
+
+/* ---------- compiler ---------- */
+function bOutfit(){const w=bv("ward")||"reference",cu=bc("ward");
+  if(cu)return `Outfit: ${cu.replace(/\.$/,"")}, in clean, real-looking materials; no logos, no text.`;
+  if(w==="reference")return "";if(w==="fallback")return FALLBACK;if(w==="signature")return sigOutfit(S.sig);
+  CATS.B.bg[1]=S.bld.bgk==="solid"?S.bld.bghex:null;BP.gag=bOne("gag");
+  return genOutfit(w,BP,{lock:!!S.bld.lk.ward,seed:S.bld.seed});}
+function bParts(dna){
+  const P=[],lvl=B_LEVEL[bv("level")??1],L=lvl.g,st=bOne("style")||"premium handmade 3D caricature collectible",st2=bOne("style2");
+  const ward=bv("ward")||"reference",keepCloth=ward==="reference"&&!bc("ward");
+  P.push(["look",`Transform the person in the reference into a highly stylized full-body 3D caricature collectible character. Style: ${st}${st2?`, with a touch of ${st2}`:""}.`]);
+  P.push(["look",`Preserve the exact recognizable identity, facial features, hairstyle, skin tone, age and accessories of the reference${keepCloth?", together with the clothing, which keeps its design and layout":"; only the outfit is replaced by the one described below"}.`]);
+  if(lockTxt())P.push(["look",lockTxt()]);
+  const f=bPh("feat");
+  P.push(["look",`Caricature by amplification: ${lvl.en}${L==="L3"?", to the edge of absurdity,":""} ${f.length?"these features of this specific face, as they already exist in the reference: "+f.join(", "):"the two or three most distinctive features of this specific face"}; keep skin tone, eye color, brow shape and hairline so friends recognize the person instantly.`]);
+  const hs=bOne("hsize"),hp=bOne("hshape"),sil=bOne("sil"),pa=bPh("parts");
+  const head=hp?(hs?`${hs}, ${hp}`:`a head that is ${hp}`):hs;
+  const silT=[head,sil,...pa].filter(Boolean);
+  P.push(["body",`Silhouette: ${silT.length?silT.join("; "):"a bold, instantly readable caricature silhouette with a slightly oversized head"}.`]);
+  if(!dna){
+    const po=[bOne("torso"),bOne("arms"),bOne("legs")].filter(Boolean);
+    if(po.length)P.push(["pose",`Pose: ${po.join(", ")}.`]);
+    const ca=bOne("cause");P.push(["story",`Moment: ${ca?ca+"; the instant just before the reaction peaks":"the instant just before the reaction peaks"}.`]);
+    const emo=bOne("emo"),fc=[bOne("brow"),bOne("eyes"),bOne("mouth"),...bPh("fx")].filter(Boolean);
+    P.push(["face",`Attitude: ${emo||"a specific, readable attitude"}${fc.length?"; "+fc.join(", "):""}.`]);
+    const g=bOne("gag");if(g)P.push(["story",`One clearly visible gag object: ${g}, in a bright accent color, held or placed so it explains the moment.`]);
+  }
+  const o=bOutfit();if(o)P.push(["wear",o]);
+  P.push(["face",S.bld.eye==="E2"?E2:E1]);
+  const m=bOne("mat")||"smooth matte polymer clay, soft felt and plush textures",m2=bOne("mat2");
+  P.push(["wear",`Sculpt the skin, hair and body from ${m}${m2?`, with details in ${m2}`:""}, with subtle handcrafted imperfections; ${S.bld.cloth==="mat"?"the clothing is made of the same handmade material":keepCloth?"the clothing keeps its real-looking fabric":"the clothing is clean, real-looking fabric"}.`]);
+  P.push(["render",`Premium cinematic animated-film CGI, tactile collectible-toy aesthetic, ${bOne("light")||"soft studio key light with a gentle rim light separating hair and shoulders"}.`]);
+  if(dna)return P;
+  const ar=bOne("ar"),an=bOne("angle");
+  P.push(["render",`Full body head to toe with generous margin, no limbs cropped, ${an||"eye-level front or slight three-quarter view"}, face readable and turned at most three-quarters${ar?`; aspect ratio ${ar}`:""}. A living, movable character, not a statue: no pedestal, plinth, display base or stand under the feet.`]);
+  const tee=bv("ward")==="tee"&&teeTxt()?"no other readable text":"no readable text";
+  if(S.bld.bgk==="scene"){
+    const pl=bOne("place")||"a place that fits the moment";
+    P.push(["world",`Place the character inside a full-scale ${bOne("smat")||"handmade plasticine"} set of ${pl}${bOne("time")?", "+bOne("time"):""}, built at the character's own scale like a frame from a stop-motion feature film: furniture, vehicles, ground and props are built for a full-size adult and proportionate to the character, who stands on the floor of the space, or sits in a seat at true adult scale where the place calls for it (never standing on a seat like a child), and belongs to the space; ${bOne("dens")||"moderately detailed with plenty of props"}, consistent perspective and lighting, a palette that complements the character; not a miniature toy pile around a figure.`]);
+    P.push(["world",`The character stays the clear hero: the focal point, sharpest and best-lit element, full body visible from head to toe. Background slightly softer. No other humans, ${tee}, no logos, no motion lines, no motion blur.`]);
+  }else{const h=S.bld.bghex.toUpperCase();
+    P.push(["world",`Solid ${bgName(h)} background (${h}), completely flat and uniform, no scenery, ${bOne("gag")?"no extra props beyond the one described object":"no props"}, no other humans, ${tee}, no logos, no motion lines, no motion blur, centered full-body studio render.`]);}
+  return P;}
+function toWorkshop(p){const cp=compOf(p),x=compose(p,cp),g=re=>{const m=x.match(re);return m?m[1].trim():""};
+  const c={},put=(k,v)=>{if(v)c[k]=v.replace(/\s*\(#[0-9A-Fa-f]{6}\)/g,"").replace(/\.$/,"")};
+  put("feat",g(/Fashion caricature: (.*?)\. Silhouette/));
+  put("sil",g(/Silhouette: (.*?)(?:, held calm and stable[^.]*)?\. (?:Gag object|Moment|Attitude)/));
+  put("gag",g(/Gag object: (.*?)\. Moment/));
+  put("cause",g(/Moment: (.*?)\. Attitude/));
+  put("emo",g(/Attitude: (.*?)\. (?=[A-Z])/));
+  let m=g(/Material: (.*?)\. (?:[A-Z])/);
+  if(!m){m=g(/(?:anime eyes|or 2D eyes)\. (.*?)\. (?:Premium|Soft|Sharp)/).replace(/^(?:Skin, hair(?:,| and) body(?: and clothing)? in |Sculpt everything from )/,"")}
+  put("mat",m);
+  if(SCENE[cp.bg])put("place",p.scene);
+  const hex=cp.bg==="custom"?cp.custom:(CATS[p.cat].bg[1]||S.bld.bghex);
+  S.bld=Object.assign({},S.bld,{mode:"full",v:{level:{L1:0,L2:1,L3:2}[cp.L],ward:cp.ward},c,lk:{},eye:cp.E,cloth:"real",
+    bgk:SCENE[cp.bg]?"scene":"solid",bghex:hex,seed:cp.seed||seedOf(p,cp),from:p.id});   /* keeps output format, trimming and sheet settings */
+  if(cp.lock)S.bld.lk.ward=true;
+  closeP();go("build")}
+function bgName(h){const c=DATA.categories.find(c=>c.bg[1]&&c.bg[1].toUpperCase()===h);return c?c.bg[0]:"custom "+h}
+function bCompile(){const P=bParts(false);return {P,text:P.map(x=>x[1]).join(" ")}}
+function bWarn(text){const w=[],st=bArr("style")[0],L=B_LEVEL[bv("level")??1].g,m=bOne("mat");
+  if(S.bld.eye==="E2"&&!(st!=null&&B_STYLE[st].x==="e2"))w.push("w_e2style");
+  if(S.bld.eye==="E2"&&RISKYMAT.test(m))w.push("w_e2mat");else if(RISKYMAT.test(m))w.push("w_mat");
+  if(bv("hsize")===0&&L==="L3")w.push("w_tiny");
+  if(wc(text)>330)w.push("w_long");
+  if(Object.values(S.bld.c).some(s=>isFa(s||"")))w.push("w_fa");
+  return w}
+function bVideo(){const i=bArr("emo")[0],e=i!=null&&!bc("emo")?B_EMO[i]:null;
+  return {end:`Keep the exact same character, identity, outfit, materials, lighting, camera and background. Change only the moment: ${e?e.x:"the reaction reaches its full peak, a little bigger and clearer"}. Same scale, full body still in frame. The outfit, its pattern and colors stay exactly the same.`,
+   motion:`${e?e.en.split(",")[0]:"The reaction"} builds into its peak over about 3 s with small follow-through in hair and clothing; camera static, no cuts, no new objects or people.`}}
+
+/* ---------- dice ---------- */
+const pickI=n=>Math.floor(Math.random()*n);
+function bRoll(k){const m=BMK[k];if(S.bld.lk[k])return;
+  if(m.special==="ward"){S.bld.v.ward=GENW[pickI(GENW.length)];S.bld.seed=rnd();SEEDS.B=S.bld.seed;delete S.bld.c.ward;return}
+  if(m.special==="bg"){const cs=DATA.categories.filter(c=>c.bg[1]);S.bld.bgk=Math.random()<.35?"scene":"solid";S.bld.bghex=cs[pickI(cs.length)].bg[1];return}
+  delete S.bld.c[k];
+  if(m.max){const n=1+pickI(Math.min(2,m.max));const s=new Set();while(s.size<n)s.add(pickI(m.o.length));S.bld.v[k]=[...s];}
+  else S.bld.v[k]=pickI(m.o.length);}
+function bRollAll(){const quick=S.bld.mode==="quick";
+  BM.forEach(m=>{if(quick&&!m.q)return;if(["brow","eyes","mouth","fx"].includes(m.k)||(["style2","mat2","parts"].includes(m.k)&&Math.random()<.6)){if(!S.bld.lk[m.k])delete S.bld.v[m.k];return}
+    if(["place","time","smat","dens"].includes(m.k)&&S.bld.bgk!=="scene")return;bRoll(m.k)});
+  if(S.bld.bgk==="scene"&&!quick)["place","time","smat","dens"].forEach(bRoll);
+  if(S.bld.bgk==="scene"&&quick&&!S.bld.lk.place){S.bld.v.place=pickI(B_PLACE.length)}
+  const st=bArr("style")[0];if(S.bld.eye==="E2"&&!(st!=null&&B_STYLE[st].x==="e2"))S.bld.eye="E1";}
+
+/* ---------- recipes ---------- */
+const bEnc=o=>{try{return "CW1:"+btoa(unescape(encodeURIComponent(JSON.stringify(o))))}catch(e){return ""}};
+const bDec=s=>{try{s=s.trim();if(!s.startsWith("CW1:"))return null;return JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))))}catch(e){return null}};
+
+/* ---------- UI ---------- */
+(()=>{const st=document.createElement("style");st.textContent=`
+.bwrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.bwrap{grid-template-columns:minmax(0,1fr)}}
+.bout{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hh,58px) + 12px)}
+@media (max-width:980px){.bout{position:static}}
+.bsec{border:1px solid var(--line);border-radius:var(--r);background:var(--shelf);overflow:hidden}
+.bsec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;font-family:var(--f-display);font-weight:700}
+.bsec>summary::-webkit-details-marker{display:none}
+.bsec>summary .dot{width:10px;height:10px;border-radius:3px}
+.bsec>summary .sum{margin-inline-start:auto;font-family:var(--f-body);font-weight:500;color:var(--ink-2);font-size:.8rem;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bsecin{display:grid;gap:14px;padding:4px 14px 14px}
+.bsumbar{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;margin-bottom:6px;background:var(--bg);scrollbar-width:thin}
+.bsumbar button{flex:0 0 auto;display:flex;align-items:center;gap:6px;max-width:260px;border:1px solid var(--line);border-radius:999px;background:var(--shelf);color:var(--ink);padding:6px 12px;font:inherit;font-size:.78rem;cursor:pointer}
+.bsumbar button i{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.bsumbar button b{white-space:nowrap}
+.bsumbar button span{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsumbar button.empty span{opacity:.6}
+.bmod{display:grid;gap:6px}
+.bmh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bmh .lbl{flex:1;min-width:0}
+.ib{border:1px solid var(--line);background:var(--shelf);border-radius:8px;padding:2px 8px;font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.ib[aria-pressed="true"]{background:var(--plum);border-color:var(--plum);color:var(--shelf)}
+.opts{display:flex;flex-wrap:wrap;gap:4px;max-height:168px;overflow:auto;padding:2px}
+.opt{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:3px 10px;font-size:.8rem;color:var(--ink)}
+.opt[aria-pressed="true"]{background:var(--plum-soft);border-color:var(--plum);color:var(--plum);font-weight:700}
+.opt.none{color:var(--ink-2)}
+.bcust{border:1px solid var(--line);background:var(--shelf);border-radius:10px;padding:6px 10px;font-size:.82rem;direction:ltr;text-align:left;width:100%;min-width:0}
+.bsel{border:1px solid var(--line);background:var(--shelf);border-radius:10px;padding:6px 8px;font-size:.84rem;width:100%;min-width:0}
+.bptext{direction:ltr;text-align:left;font-family:var(--f-mono);font-size:.78rem;line-height:1.7;background:var(--chip);border-radius:12px;padding:12px;max-height:52vh;overflow:auto;word-break:break-word}
+.bptext span{border-radius:3px;padding:0 1px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.legend{display:flex;flex-wrap:wrap;gap:6px;font-size:.72rem;color:var(--ink-2)}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:4px}
+.warns{display:grid;gap:4px;font-size:.82rem;color:var(--warn)}
+.bsw{display:flex;flex-wrap:wrap;gap:4px}
+.cswrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:980px){.cswrap{grid-template-columns:minmax(0,1fr)}}
+`;document.head.append(st)})();
+
+const bLab=o=>S.lang==="fa"?o.fa:o.en;
+function bOpts(m){const cur=bArr(m.k);
+  if(m.o.length>36){const groups=[...new Set(m.o.map(o=>o.g))];
+    return `<select class="bsel" data-bsel="${m.k}"><option value="">${t("bNone")}<\/option>${groups.map(g=>`<optgroup label="${esc(g||"·")}">${m.o.map((o,i)=>o.g===g?`<option value="${i}" ${cur.includes(i)?"selected":""}>${esc(bLab(o))}<\/option>`:"").join("")}<\/optgroup>`).join("")}<\/select>`}
+  return `<div class="opts">${m.max||m.def!=null?"":`<button class="opt none" data-bo="${m.k}" data-i="-1" aria-pressed="${!cur.length}">${t("bNone")}<\/button>`}${m.o.map((o,i)=>`<button class="opt" data-bo="${m.k}" data-i="${i}" aria-pressed="${cur.includes(i)}" title="${esc(o.en)}">${esc(bLab(o))}<\/button>`).join("")}<\/div>`}
+function bMod(m){
+  const head=`<div class="bmh"><span class="lbl">${t("m_"+m.k)}${m.max?` · ${t("bMax",{n:nf(m.max)})}`:""}<\/span>${m.k!=="level"?`<button class="ib" data-bdice="${m.k}">🎲<\/button>`:""}<button class="ib" data-block="${m.k}" aria-pressed="${!!S.bld.lk[m.k]}">🔒<\/button><\/div>`;
+  let body="";
+  if(m.special==="ward"){const w=bv("ward")||"reference";
+    body=`<div class="opts">${B_WARD.map(x=>`<button class="opt" data-bward="${x[0]}" aria-pressed="${w===x[0]&&!bc("ward")}">${t(x[1])}<\/button>`).join("")}<\/div>`+
+     (GENW.includes(w)?`<div class="bsw">${PALG.map(g=>`<button class="opt" data-bpal="${g[0]}" aria-pressed="${S.pal===g[0]}">${esc(S.lang==="fa"?g[1]:g[2])}<\/button>`).join("")}<\/div><div class="palrow">${Object.keys(PAL).map(k=>`<button class="palbtn" data-bpal="${k}" aria-pressed="${S.pal===k}"><i>${PAL[k].c.map(c=>`<b style="background:${c[1]}"><\/b>`).join("")}<\/i>${esc(S.lang==="fa"?PAL[k].fa:PAL[k].en)}<\/button>`).join("")}<\/div>`:"")+
+     (w==="closet"?closetUI():"")+
+     (w==="drape"?`<div class="opts">${["any","plain","check"].map(v=>`<button class="opt" data-bshirt="${v}" aria-pressed="${S.shirt===v}">${t("sp_"+v)}<\/button>`).join("")}<\/div>`:"")+
+     (w==="tee"?`<input class="bcust" id="bTee" maxlength="24" value="${esc(S.tee||"")}" placeholder="${esc(t("teePh"))}" style="direction:auto;text-align:start">`:"")+
+     `<div class="opts"><button class="opt" data-bcloth="real" aria-pressed="${S.bld.cloth==="real"}">${t("clothReal")}<\/button><button class="opt" data-bcloth="mat" aria-pressed="${S.bld.cloth==="mat"}">${t("clothMat")}<\/button><\/div>`;}
+  else if(m.special==="bg"){const cs=DATA.categories.filter(c=>c.bg[1]);
+    body=`<div class="opts"><button class="opt" data-bbg="solid" aria-pressed="${S.bld.bgk==="solid"}">${t("bgSolid")}<\/button><button class="opt" data-bbg="scene" aria-pressed="${S.bld.bgk==="scene"}">${t("bgScene")}<\/button><\/div>`+
+     (S.bld.bgk==="solid"?`<div class="colorrow">${cs.map(c=>`<button class="swatch" data-bhex="${c.bg[1]}" aria-pressed="${S.bld.bghex.toUpperCase()===c.bg[1].toUpperCase()}" style="background:${c.bg[1]}" title="${esc(c.bg[0])}"><\/button>`).join("")}<input type="color" id="bHex" value="${S.bld.bghex}"><\/div>`:"");}
+  else body=bOpts(m);
+  if(m.c)body+=`<input class="bcust" data-bcust="${m.k}" value="${esc(S.bld.c[m.k]||"")}" placeholder="${esc(t("bCustom"))}">`;
+  return `<div class="bmod">${head}${body}<\/div>`}
+function bSum(sec){return BM.filter(m=>m.s===sec&&(S.bld.mode==="full"||m.q)).map(m=>{if(m.special==="ward")return t("w_"+(bv("ward")||"reference"));if(m.special==="bg")return t(S.bld.bgk==="scene"?"bgScene":"bgSolid");
+  const c=bc(m.k);if(c)return c;return bArr(m.k).map(i=>bLab(m.o[i])).join("، ")}).filter(Boolean).join(" · ")}
+function renderBuild(){
+  const open=renderBuild.open||(renderBuild.open=new Set(["face","wear"]));
+  const vis=m=>(S.bld.mode==="full"||m.q)&&(m.s!=="world"||["bg","cause","gag"].includes(m.k)||S.bld.bgk==="scene");
+  const secs=BSEC.filter(([s])=>BM.some(m=>m.s===s&&vis(m)));
+  const r=bCompile(),w=bWarn(r.text),n=wc(r.text);
+  $("#v-build").innerHTML=`<div class="hero"><h1>${t("bTitle")}<\/h1><p>${t("bSub")}<\/p>
+   <div class="crow"><div class="seg"><button data-bmode="quick" aria-pressed="${S.bld.mode==="quick"}">${t("bQuick")}<\/button><button data-bmode="full" aria-pressed="${S.bld.mode==="full"}">${t("bFull")}<\/button><\/div>
+   <button class="btn pri" id="bAll">${t("bAll")}<\/button><button class="btn" id="bReset">${t("bReset")}<\/button>
+   <span class="lbl">${t("m_eye")}<\/span><div class="seg"><button data-beye="E1" aria-pressed="${S.bld.eye==="E1"}">E1<\/button><button data-beye="E2" aria-pressed="${S.bld.eye==="E2"}">E2<\/button><\/div><\/div><\/div>
+  <div class="panel" style="margin-bottom:10px;padding:8px 12px">${lockRow()}<\/div>
+  ${S.bld.from&&BYID[S.bld.from]?`<div class="flag" style="margin-bottom:10px"><span>✎<\/span><span>${t("bFrom",{id:S.bld.from})} — ${esc(S.lang==="fa"?BYID[S.bld.from].fa:BYID[S.bld.from].en)}<\/span><\/div>`:""}
+  <div class="bsumbar">${secs.map(([s,col])=>{const v=bSum(s);return `<button data-bjump="${s}" class="${v?"":"empty"}"><i style="background:${col}"><\/i><b>${t("sec_"+s)}<\/b><span>${esc(v||t("bNone"))}<\/span><\/button>`}).join("")}<\/div>
+  <div class="bwrap"><div style="display:grid;gap:10px;min-width:0">${secs.map(([s,col])=>{const mods=BM.filter(m=>m.s===s&&vis(m));
+    return `<details class="bsec" data-bsec="${s}" ${open.has(s)?"open":""}><summary><span class="dot" style="background:${col}"><\/span>${t("sec_"+s)}<span class="sum">${esc(bSum(s))}<\/span><\/summary><div class="bsecin">${mods.map(bMod).join("")}<\/div><\/details>`}).join("")}<\/div>
+  <div class="panel bout"><h2>${t("bOut")}<\/h2>
+   <div class="bptext" id="bText">${r.P.map(([s,x])=>`<span style="background:color-mix(in srgb, ${BSC[s]} 18%, transparent)">${esc(x)}<\/span>`).join(" ")}<\/div>
+   <div class="legend">${BSEC.map(([s,c])=>`<span><i style="background:${c}"><\/i>${t("sec_"+s)}<\/span>`).join("")}<\/div>
+   <div class="crow" style="justify-content:space-between"><span class="wc ${n>330?"over":""}" id="bWc">${t("words",{n:nf(n)})}<\/span><\/div>
+   ${w.length?`<div class="warns">${w.map(k=>`<div class="flag"><span>⚠<\/span><span>${t(k)}<\/span><\/div>`).join("")}<\/div>`:""}
+   <div class="actions"><button class="btn pri" id="bCopy">${t("copyPrompt")}<\/button><button class="btn" id="bCopyV">${t("bCopyV")}<\/button><button class="btn" id="bToCs">${t("bToSheet")}<\/button><\/div>
+   <details class="adv"><summary>${t("bRecipe")}<\/summary><div class="help">${t("bRecipeH")}<\/div>
+    <textarea class="out" id="bRcOut" readonly style="min-height:70px">${esc(bEnc(S.bld))}<\/textarea>
+    <div class="actions"><button class="btn" id="bRcCopy">${t("copy")}<\/button><\/div>
+    <textarea class="out" id="bRcIn" style="min-height:60px" placeholder="CW1:…"><\/textarea>
+    <div class="actions"><button class="btn" id="bRcLoad">${t("bLoad")}<\/button><\/div><\/details><\/div><\/div>`;
+}
+function bLive(){const r=bCompile();const x=$("#bText");if(!x)return;x.innerHTML=r.P.map(([s,y])=>`<span style="background:color-mix(in srgb, ${BSC[s]} 18%, transparent)">${esc(y)}<\/span>`).join(" ");$("#bWc").textContent=t("words",{n:nf(wc(r.text))})}
+
+/* ---------- character sheet ---------- */
+function csDNA(){const c=S.bld.cs;
+  if(c.src==="lib"){const p=BYID[c.lib];if(!p)return "";
+    return compose(p).replace(/Silhouette: [^.]*\./,"").replace(/Moment: [^.]*\./,"").replace(/Attitude: [^.]*\./,"").replace(/One clearly visible[^.]*\./,"").replace(p.bgc||"§§","").replace(/Full body head to toe[^.]*\./,"").replace(/\s+/g," ").trim();}
+  if(c.src==="raw")return withLocks(`The same person from the reference as a ${B_STYLE[c.raw].en} character. Preserve the exact recognizable identity, facial features, hairstyle, skin tone, age, clothing and accessories of the reference, with natural proportions and no caricature exaggeration. ${E1}`);
+  return bParts(true).map(x=>x[1]).join(" ");}
+function csEmoList(){return S.bld.cs.emo.map(i=>B_EMO[i]).filter(Boolean)}
+function csCompile(){const c=S.bld.cs,dna=csDNA();
+  const bg=c.bg==="white"?"pure white (#FFFFFF)":c.bg==="grey"?"neutral light grey (#D9D9DC)":`${bgName(S.bld.bghex.toUpperCase())} (${S.bld.bghex.toUpperCase()})`;
+  const pose={a:"a relaxed A-pose with arms angled slightly away from the body",t:"a clean T-pose with arms straight out to the sides",n:"a natural relaxed standing pose"}[c.pose];
+  const views=c.views==5?"front view, three-quarter front view, side profile, three-quarter back view and back view":c.views==3?"front view, three-quarter view and side profile":"front view, three-quarter view, side profile and back view";
+  const lab=c.labels?"Small clean labels under each figure: FRONT, 3/4, SIDE, BACK, and nothing else written.":"No text, no labels, no numbers, no logos.";
+  const pal=c.swatch&&GENW.includes(bv("ward")||"")&&c.src==="build"?" A thin strip of flat color swatches of the outfit palette runs along the bottom edge.":"";
+  const keep="The character is identical in every figure: same face, proportions, hairstyle, outfit, colors, materials and scale; same soft even studio lighting; all figures stand on one shared ground line, evenly spaced, fully visible with margin.";
+  let head,body;
+  if(c.type==="turn"){head=`Create a single professional character turnaround sheet, aspect ratio ${c.ar}, showing one character ${c.views} times side by side in one row: ${views}.`;
+    body=`Every figure is full body head to toe in ${pose}, neutral calm expression, orthographic eye-level camera with no perspective distortion. Faint horizontal height guide lines without numbers run behind the figures.`;}
+  else if(c.type==="expr"){const E=csEmoList(),n=E.length||1,cols=n<=4?n:n<=6?3:n<=9?3:4,rows=Math.ceil(n/cols);
+    head=`Create a single character expression sheet, aspect ratio ${c.ar}, divided into exactly ${rows} rows and ${cols} columns of equal cells with thin uniform gutters, showing ${c.efr==="head"?"the same character's head and shoulders in every cell, front or slight three-quarter view":"the same character full body head to toe in every cell, fully visible with margin, front or slight three-quarter view, the emotion played by the face and the whole body"}.`;
+    body=E.map((e,i)=>`- Cell (row ${Math.floor(i/cols)+1}, column ${i%cols+1}): ${e.en}.`).join("\n");}
+  else{const E=csEmoList().slice(0,6);
+    head=`Create a single professional character model sheet, aspect ratio ${c.ar}. The left third shows one large full-body front view in ${pose}. The right two thirds hold, from top to bottom: a row of four small full-body turnaround views (front, three-quarter, side profile, back) at identical scale; a row of ${E.length||6} head-and-shoulders expression studies; and a row of close-up detail studies of the hands, the shoes and a flat sample of the character's main material.`;
+    body=E.length?"Expressions in order: "+E.map(e=>e.en.split(",")[0]).join("; ")+".":"";}
+  return [head,"Character DNA: "+dna,body,keep,`Background: solid ${bg}, completely flat and uniform, no scenery, no props.${pal} ${lab}`].filter(Boolean).join("\n\n");}
+function renderCSheet(){const c=S.bld.cs;
+  const segB=(key,vals,lab)=>`<div class="seg">${vals.map(v=>`<button data-cs="${key}" data-v="${v}" aria-pressed="${String(c[key])===String(v)}">${esc(lab(v))}<\/button>`).join("")}<\/div>`;
+  const txt=csCompile();
+  $("#v-csheet").innerHTML=`<div class="hero"><h1>${t("csTitle")}<\/h1><p>${t("csSub")}<\/p><\/div>
+  <div class="cswrap"><div class="panel">
+   <div class="crow"><span class="lbl">${t("csSrc")}<\/span>${segB("src",["build","lib","raw"],v=>t("cs_"+v))}<\/div>
+   ${c.src==="lib"?`<div class="crow"><span class="lbl">${t("csLibId")}<\/span><select class="bsel" id="csLib" style="max-width:360px">${P.filter(p=>p.fmt!=="scene").map(p=>`<option value="${p.id}" ${p.id===c.lib?"selected":""}>${p.id} · ${esc(S.lang==="fa"?p.fa:p.en)}<\/option>`).join("")}<\/select><\/div>`:""}
+   ${c.src==="raw"?`<div class="crow"><span class="lbl">${t("csRawStyle")}<\/span><select class="bsel" id="csRaw" style="max-width:360px">${B_STYLE.map((o,i)=>`<option value="${i}" ${i===+c.raw?"selected":""}>${esc(bLab(o))}<\/option>`).join("")}<\/select><\/div>`:""}
+   <div class="crow"><span class="lbl">${t("csType")}<\/span>${segB("type",["turn","expr","model"],v=>t("ct_"+v))}<\/div>
+   ${c.type==="turn"?`<div class="crow"><span class="lbl">${t("csViews")}<\/span>${segB("views",[3,4,5],v=>nf(v))}<\/div>`:""}
+   ${c.type==="expr"?`<div class="crow"><span class="lbl">${t("csFrame")}<\/span>${segB("efr",["full","head"],v=>t("cf_"+v))}<\/div>`:""}
+   ${c.type!=="expr"?`<div class="crow"><span class="lbl">${t("csPose")}<\/span>${segB("pose",["a","t","n"],v=>t("cp_"+v))}<\/div>`:""}
+   ${c.type!=="turn"?`<div class="bmod"><span class="lbl">${t("csEmo")} · ${nf(c.emo.length)}<\/span><div class="opts">${B_EMO.map((o,i)=>`<button class="opt" data-csemo="${i}" aria-pressed="${c.emo.includes(i)}">${esc(bLab(o))}<\/button>`).join("")}<\/div><\/div>`:""}
+   <div class="crow"><span class="lbl">${t("csBg")}<\/span>${segB("bg",["white","grey","build"],v=>t("cb_"+v))}<\/div>
+   <div class="crow"><span class="lbl">${t("m_ar")}<\/span>${segB("ar",["16:9","3:2","1:1"],v=>v)}<\/div>
+   <div class="crow"><span class="lbl">${t("csLabels")}<\/span>${segB("labels",[false,true],v=>t(v?"on":"off"))}${c.labels?`<span class="chip" style="color:var(--warn)">⚠ ${t("w_labels")}<\/span>`:""}<\/div>
+   ${c.src==="build"?`<div class="crow"><span class="lbl">${t("csSwatch")}<\/span>${segB("swatch",[true,false],v=>t(v?"on":"off"))}<\/div>`:""}
+   <div class="note">${t("csTip")}<\/div><\/div>
+  <div class="panel bout"><h2>${t("ct_"+c.type)}<\/h2><textarea class="out" id="csOut" readonly style="min-height:340px">${esc(txt)}<\/textarea>
+   <div class="crow"><span class="wc">${t("words",{n:nf(wc(txt))})}<\/span><\/div>
+   <div class="actions"><button class="btn pri" id="csCopy">${t("copy")}<\/button><\/div><\/div><\/div>`;}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest("#v-build,#v-csheet"))return;const d=b.dataset;let re=true;
+  if(d.bjump){const o=renderBuild.open||(renderBuild.open=new Set());o.add(d.bjump);renderBuild();const el=document.querySelector(`[data-bsec="${d.bjump}"]`);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+  if(d.bmode)S.bld.mode=d.bmode;
+  else if(d.beye)S.bld.eye=d.beye;
+  else if(b.id==="bAll")bRollAll();
+  else if(b.id==="bReset"){if(Date.now()-(renderBuild.arm||0)>3000){renderBuild.arm=Date.now();toast(t("resetSure"));return}renderBuild.arm=0;const cs=S.bld.cs;S.bld=JSON.parse(JSON.stringify(BDEF));S.bld.cs=cs;delete S.bld.from}
+  else if(d.bdice)bRoll(d.bdice);
+  else if(d.block){S.bld.lk[d.block]=!S.bld.lk[d.block];if(d.block==="ward"&&S.bld.lk.ward)S.bld.seed=seedOf(BP,{});}
+  else if(d.bo){const m=BMK[d.bo],i=+d.i;delete S.bld.c[m.k];
+    if(i<0)delete S.bld.v[m.k];
+    else if(m.max){const a=bArr(m.k),j=a.indexOf(i);if(j>=0)a.splice(j,1);else{if(a.length>=m.max)a.shift();a.push(i)}S.bld.v[m.k]=a}
+    else S.bld.v[m.k]=i;}
+  else if(d.bward){S.bld.v.ward=d.bward;delete S.bld.c.ward;if(!S.bld.lk.ward){SEEDS.B=rnd()}}
+  else if(d.bpal)S.pal=d.bpal;else if(d.bshirt)S.shirt=d.bshirt;else if(d.bcloth)S.bld.cloth=d.bcloth;
+  else if(d.bbg)S.bld.bgk=d.bbg;else if(d.bhex)S.bld.bghex=d.bhex;
+  else if(b.id==="bCopy"){copy(bCompile().text);re=false}
+  else if(b.id==="bCopyV"){const v=bVideo();copy(`PROMPT (Workshop)\n${bCompile().text}\n\nEND-FRAME EDIT\n${v.end}\n\nMOTION\n${v.motion}\n\nNEGATIVE\n${NEG}`);re=false}
+  else if(b.id==="bToCs"){S.bld.cs.src="build";save();go("csheet");return}
+  else if(b.id==="bRcCopy"){copy($("#bRcOut").value);re=false}
+  else if(b.id==="bRcLoad"){const o=bDec($("#bRcIn").value);if(!o){toast("CW1 ✕");return}const cs=S.bld.cs;S.bld=Object.assign(JSON.parse(JSON.stringify(BDEF)),o);S.bld.cs=Object.assign({},cs,o.cs||{});toast(t("added"))}
+  else if(d.cs){let v=d.v;if(v==="true")v=true;else if(v==="false")v=false;else if(/^\d+$/.test(v))v=+v;S.bld.cs[d.cs]=v}
+  else if(d.csemo){const a=S.bld.cs.emo,i=+d.csemo,j=a.indexOf(i);if(j>=0)a.splice(j,1);else if(a.length<12)a.push(i)}
+  else if(b.id==="csCopy"){copy($("#csOut").value);re=false}
+  else re=false;
+  if(re){save();S.view==="build"?renderBuild():renderCSheet()}});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.bsec){const o=renderBuild.open||(renderBuild.open=new Set());d.open?o.add(d.dataset.bsec):o.delete(d.dataset.bsec)}},true);
+document.addEventListener("input",e=>{const x=e.target;
+  if(x.dataset&&x.dataset.bcust!=null){S.bld.c[x.dataset.bcust]=x.value.slice(0,120);save();bLive()}
+  if(x.id==="bTee"){S.tee=x.value.slice(0,24);save();bLive()}});
+document.addEventListener("change",e=>{const x=e.target;
+  if(x.dataset&&x.dataset.bsel){const k=x.dataset.bsel;delete S.bld.c[k];if(x.value==="")delete S.bld.v[k];else S.bld.v[k]=+x.value;save();renderBuild()}
+  if(x.id==="bHex"){S.bld.bghex=x.value;save();renderBuild()}
+  if(x.id==="csLib"){S.bld.cs.lib=x.value;save();renderCSheet()}
+  if(x.id==="csRaw"){S.bld.cs.raw=+x.value;save();renderCSheet()}});
+
+/* ===== phase 2 (app 1.4): worlds & archetype packs, accessories, opt-in body mods, coherent surprise,
+   word budget with auto-trim, model-specific output, pose & outfit sheets ===== */
+const B_ACC=VB(`
+a chunky gold chain necklace|زنجیر طلایی درشت|street
+a bucket hat|کلاه باکت|street
+a backwards baseball cap|کلاه کپ برعکس|street
+oversized sunglasses|عینک آفتابی بزرگ|street
+big hoop earrings|گوشواره‌ی حلقه‌ای بزرگ|street
+studded leather wristbands|مچ‌بند چرمی میخ‌دار|rock
+a spiked leather choker|قلاده‌ی میخ‌دار|rock
+silver rings on every finger|انگشترهای نقره‌ای|rock
+a safety-pin covered jacket collar|یقه‌ی پر از سنجاق|rock
+a wide-brim cowboy hat|کلاه کابویی|era
+a monocle on a chain|مونوکل زنجیردار|era
+brass aviator goggles|عینک خلبانی برنجی|era
+a feathered tricorn hat|کلاه سه‌گوش پردار|era
+a flower crown|تاج گل|soft
+a beret|کلاه بره|soft
+a silk neck scarf|دستمال گردن ابریشمی|soft
+a knitted beanie|کلاه بافتنی|soft
+a crossbody bag|کیف دوشی|soft
+a long wool scarf|شال‌گردن بلند|soft
+a pointed wizard hat|کلاه جادوگری نوک‌تیز|fantasy
+a fur-trimmed cape|شنل خزدار|fantasy
+a crooked golden crown|تاج طلایی کج|fantasy
+leather bracers|ساعدبند چرمی|fantasy
+headphones around the neck|هدفون دور گردن|tech
+a smartwatch glowing on the wrist|ساعت هوشمند|tech
+`);
+const B_MODS=VB(`
+softly pointed elf ears|گوش‌های نوک‌تیز الفی
+dark goth eyeliner and deep plum lipstick|آرایش گوث
+bold colorful face paint stripes|رنگ صورت
+a sleeve of colorful cartoon tattoos on one arm|خال‌کوبی بازو
+a few small silver piercings in the ears|پیرسینگ گوش
+hair dyed a bold color while keeping the exact same cut and shape|رنگ مو (همان مدل)
+glittery festival makeup|آرایش فستیوالی
+small curved horns peeking from the hair|شاخ‌های کوچک
+a pair of small translucent fairy wings|بال‌های پری
+light green skin with two tiny friendly tusks|پوست سبز و دندان نیش کوچک
+freckles across the nose|کک‌ومک
+a dramatic theatrical mustache drawn on|سبیل نمایشی نقاشی‌شده
+`);
+/* packs: id|fa|en|group|outfit|accessory indices|place key|emotion key|mods indices|style key */
+const B_PACK=`
+wizard|جادوگر سرگردان|Wandering wizard|fantasy|a long weathered grey wizard robe with a hooded travelling cloak, a rope belt and soft leather boots|19|wizard's|overthinking||storybook
+dwarf|جنگجوی کوتوله‌ی کوهستان|Mountain dwarf warrior|fantasy|rugged braided-leather armor over a chainmail shirt, a thick belt with a huge buckle and fur-trimmed boots, holding a giant wooden toy hammer|22|treasure cave|brave determination||claymation stop-motion
+elf|کماندار جنگلی|Forest elf ranger|fantasy|a forest-green hooded tunic, slim brown leggings and soft leaf-stitched boots, a toy longbow slung on the back|22|mushroom|wonder and awe|0|Laika
+knight|شوالیه‌ی زره‌گشاد|Oversized-armor knight|fantasy|shiny full plate armor that is clearly a size too big, a plumed helmet tucked under one arm|20|castle|heroic pose pride||vinyl
+halfling|روستایی پابرهنه|Barefoot village halfling|fantasy|a cozy mustard waistcoat over a rolled-up linen shirt, short brown breeches, barefoot, holding a basket of mushrooms|15|mushroom|pure joy||Aardman
+dragonrider|اژدهاسوار|Dragon rider|fantasy|layered leather flight armor with a scale-patterned cape, a tiny friendly baby dragon perched on one shoulder|11|treasure cave|cocky swagger||film
+king|شاه بی‌کفایت|Clueless king|fantasy|an enormous ermine-trimmed royal robe dragging on the floor over silk pajamas|21,20|castle|arrogant superiority||print
+witch|جادوگر بدجنس بامزه|Cheeky witch|fantasy|a patched dark purple dress with a tattered cape and striped stockings, riding a broomstick held like a scooter|19|haunted|manic glee||Laika
+alchemist|کیمیاگر|Alchemist|fantasy|a stained leather apron over a waistcoat, rolled sleeves and a belt of bubbling potion flasks|11|wizard's|sly scheming||Laika
+orc|ارک بامزه|Friendly orc|fantasy|patchwork fur-and-leather tribal armor with big rounded shoulder pads|20|ancient temple|bashful giggle|9|Aardman
+hiphop90|هیپ‌هاپ دهه‌ی ۹۰|90s hip-hop|sub|an oversized color-block windbreaker, baggy jeans sagging low and chunky high-top sneakers|0,1|street food market|cocky swagger||vinyl
+rapper|رپر امروزی|Modern rapper|sub|a cropped puffer jacket over a graphic-free oversized tee, stacked cargo pants and designer-looking chunky sneakers|0,3,7|concert stage|victorious gloating||vinyl
+goth|گوث|Goth|sub|a long black velvet coat with silver buckles over a lace-trimmed black shirt, black skinny trousers and heavy platform boots|7,6|haunted|cold contempt|1|Laika
+punk|پانک|Punk|sub|a black leather biker jacket covered in studs and safety pins, ripped tartan trousers and battered combat boots|5,8|concert stage|boiling rage|4|claymation stop-motion
+emo|ایمو|Emo kid|sub|a tight black band-style hoodie without any text, skinny jeans and checkered slip-on sneakers|5|bedroom|lonely melancholy|1|vinyl
+metal|متال‌هد|Metalhead|sub|a black sleeveless denim vest over a plain black tee, black jeans and heavy boots|5,7|concert stage|manic glee||claymation stop-motion
+skater|اسکیتر|Skater|sub|a loose flannel shirt over a plain tee, baggy cargo shorts and scuffed skate shoes, a skateboard under one arm|17|city park|cheeky mischief||vinyl
+rockabilly|راکابیلی|Rockabilly|sub|a cherry-red bowling shirt, cuffed dark jeans and two-tone creepers|15|50s|cocky swagger||film
+y2k|Y2K|Y2K pop|sub|a shiny metallic puffer vest, low-rise flared jeans and chunky platform sneakers in candy colors|3,24|shopping mall|giddy excitement|6|art toy
+kpop|کی‌پاپ روی صحنه|K-pop stage idol|sub|a sparkly tailored stage jacket with harness details, slim trousers and glossy boots|4|concert stage|proud triumph|6|film
+raver|ریور|Raver|sub|a neon mesh top over a bright tank, wide neon cargo pants and light-up sneakers|23|concert stage|caffeine-wired|6|art toy
+hippie|هیپی|Hippie|sub|a flowing tie-dye shirt, wide bell-bottom jeans and sandals|13|flower field|zoned-out daydream|7|Aardman
+disco|دیسکو|Disco|sub|a glittering wide-collar shirt open at the chest, high-waisted flared white trousers and platform shoes|4|wedding dance floor|diva drama||film
+grunge|گرانج|Grunge|sub|an oversized faded flannel shirt over a plain tee, ripped jeans and worn sneakers|16|garage workshop|deadpan indifference||claymation stop-motion
+cyberpunk|سایبرپانک|Cyberpunk|era|a reflective techwear jacket with glowing seam lines, utility straps and chunky boots|24,3|cyberpunk|smirking skepticism|4|film
+steampunk|استیم‌پانک|Steampunk inventor|era|a brass-buttoned waistcoat, rolled shirt sleeves, leather gauntlets and tall lace-up boots|11,10|steampunk|overthinking||Laika
+cowboy|کابوی|Cowboy|era|a dusty suede fringe jacket, a checked shirt, worn jeans with a big belt buckle and pointed boots|9|desert|smirking skepticism||claymation stop-motion
+samurai|سامورایی|Samurai|era|layered lacquered samurai armor over a deep blue kimono, holding a wooden practice sword|20|ancient temple|brave determination||vinyl
+pirate|ناخدای دزدان دریایی|Pirate captain|era|a long red captain's coat with gold trim, a striped shirt and tall boots|12|pirate ship|victorious gloating||Aardman
+astronaut|فضانورد رترو|Retro astronaut|era|a chunky white 1960s space suit with a round bubble helmet tucked under one arm|24|space station|wonder and awe||art toy
+noir|کارآگاه نوآر|Noir detective|era|a belted trench coat with the collar up, a fedora and a loosened tie|15|rainy bus stop|suspicion||print
+funk70|فانک دهه‌ی ۷۰|70s funk|era|a wide-lapel velvet suit with flared trousers and platform shoes|3|wedding dance floor|cocky swagger||film
+victorian|ویکتوریایی|Victorian aristocrat|era|a tailored velvet frock coat, a ruffled cravat and polished buttoned boots|10|castle|arrogant superiority||print
+roman|سناتور رومی|Roman senator|era|a draped white toga with a purple border and leather sandals|21|ancient temple|indignant outrage||print
+aerobics80|ایروبیک دهه‌ی ۸۰|80s aerobics|era|a neon leotard over leggings, leg warmers and a sweatband|23|gym|giddy excitement||vinyl
+diner50|کافه‌ی دهه‌ی ۵۰|50s diner|era|a pastel soda-jerk uniform with a paper hat, rolled sleeves and saddle shoes|15|coffee shop|innocent delight||Aardman
+viking|وایکینگ|Viking|era|a thick fur cloak over a wool tunic, leather belt and wrapped boots, holding a round painted wooden shield|20|snowy mountain|boiling rage||claymation stop-motion
+egypt|فرعون مصر باستان|Ancient pharaoh|era|a pleated white linen kilt, a wide jeweled collar and a striped royal headdress|21|desert|arrogant superiority||art toy
+chef|آشپز جنجالی|Dramatic chef|job|a crisp double-breasted chef's jacket, checked chef trousers and kitchen clogs, a tall toque|15|restaurant kitchen|indignant outrage||Aardman
+gymbro|باشگاه‌رو|Gym bro|job|a tight tank top, jogger shorts and bright training shoes, a shaker bottle in hand|23|gym|cocky swagger||vinyl
+coder|برنامه‌نویس بی‌خواب|Sleepless programmer|job|a crumpled hoodie over pajama pants and slippers|23|startup desk|total exhaustion||Aardman
+influencer|اینفلوئنسر|Influencer|job|a matching pastel two-piece set and spotless designer-looking sneakers, filming with a selfie stick|3,17|coffee shop|fake polite smile||vinyl
+teacher|معلم|Teacher|job|a tweed blazer with elbow patches, a cardigan and sensible shoes, glasses pushed up on the head|18|classroom|grumbling old-soul annoyance||print
+courier|پیک موتوری|Motorbike courier|job|a padded high-visibility rider jacket, cargo pants and rugged boots, a helmet under one arm|17|traffic jam|nervous dread||claymation stop-motion
+surgeon|جراح|Surgeon|job|teal surgical scrubs, a scrub cap and clogs, gloved hands raised|23|hospital|nervous dread||film
+firefighter|آتش‌نشان|Firefighter|job|a heavy tan turnout coat with reflective stripes, matching trousers and boots, a helmet on the head|17|construction site|heroic pose pride||vinyl
+attendant|مهماندار هواپیما|Flight attendant|job|a sharp tailored uniform with a neck scarf and a small pillbox hat|15|airplane cabin|fake polite smile||print
+barista|باریستا|Barista|job|a canvas apron over a rolled-sleeve shirt, a tiny latte-art cup in hand|14|coffee shop|caffeine-wired||Aardman
+gardener|باغبان|Gardener|job|muddy dungarees over a striped shirt, rubber boots and gardening gloves|13|balcony|innocent delight||Aardman
+dj|دی‌جی|DJ|job|an oversized bomber over a plain tee, wide trousers and chunky sneakers|23,3|concert stage|manic glee||vinyl
+`.trim().split("\n").map(l=>{const [id,fa,en,g,out,acc,place,emo,mods,style]=l.split("|");return {id,fa,en,g,out,acc:acc?acc.split(",").map(Number):[],place,emo,mods:mods?mods.split(",").map(Number):[],style}});
+const BPK=Object.fromEntries(B_PACK.map(p=>[p.id,p]));
+const BPG=[["fantasy","فانتزی","Fantasy"],["sub","خرده‌فرهنگ‌ها","Subcultures"],["era","ژانر و دوره","Genre & era"],["job","شغل و زندگی","Jobs & life"]];
+const findI=(arr,key)=>{if(!key)return -1;const k=key.toLowerCase();return arr.findIndex(o=>o.en.toLowerCase().includes(k))};
+BM.splice(BM.findIndex(m=>m.k==="mat"),0,{k:"acc",s:"wear",o:B_ACC,max:3,c:1},{k:"bmods",s:"wear",o:B_MODS,max:2,c:1});
+BMK.acc=BM.find(m=>m.k==="acc");BMK.bmods=BM.find(m=>m.k==="bmods");
+Object.assign(T.fa,{m_acc:"اکسسوری پوشیدنی",m_bmods:"تغییر بدن و آرایش",modsOn:"تغییر بدن و آرایش را آگاهانه روشن می‌کنم",modsOff:"خاموش: هیچ چیزی به صورت و بدن اضافه نمی‌شود.",w_mods:"تغییر بدن یا آرایش شباهت را کمتر می‌کند؛ اگر آدم شناخته نشد، این بخش را خاموش کن.",
+ bPacks:"جهان‌ها و تیپ‌ها",bPacksH:"یک تیپ را بزن تا لباس، اکسسوری، صحنه، احساس و سبک پیشنهادی‌اش پر شود. بخش‌های قفل‌شده دست نمی‌خورند و همه چیز بعداً قابل‌تغییر است.",bSurprise:"✨ غافلگیرم کن",bPackNone:"بدون تیپ",
+ bFmt:"خروجی برای",f_rich:"Gemini / ChatGPT",f_compact:"Qwen / Flux",f_comfy:"ComfyUI",bTrim:"کوتاه‌سازی خودکار",w_trim:"برای ماندن زیر ۳۳۰ کلمه این بخش‌ها حذف شدند: {x}",
+ ct_pose:"ژست‌ها",ct_outfit:"لباس‌ها",csPoses:"ژست‌ها",csOutfits:"تیپ‌ها برای لباس (روی هر کدام بزن)",csN:"تعداد"});
+Object.assign(T.en,{m_acc:"Wearable accessories",m_bmods:"Body & makeup changes",modsOn:"I deliberately turn on body and makeup changes",modsOff:"Off: nothing is added to the face or body.",w_mods:"Body or makeup changes reduce the likeness; if the person is not recognized, turn this off.",
+ bPacks:"Worlds & archetypes",bPacksH:"Tap an archetype to fill its outfit, accessories, scene, emotion and suggested style. Locked parts stay untouched and everything stays editable.",bSurprise:"✨ Surprise me",bPackNone:"No archetype",
+ bFmt:"Output for",f_rich:"Gemini / ChatGPT",f_compact:"Qwen / Flux",f_comfy:"ComfyUI",bTrim:"Auto-trim",w_trim:"Dropped to stay under 330 words: {x}",
+ ct_pose:"Poses",ct_outfit:"Outfits",csPoses:"Poses",csOutfits:"Archetypes for outfits (tap to toggle)",csN:"Count"});
+S.bld=Object.assign({pack:"",modsOn:false,fmt:"rich",trim:true},S.bld);S.bld.cs=Object.assign({poses:6,outfits:["goth","punk","wizard","chef"]},S.bld.cs);
+
+function bApplyPack(id){const p=BPK[id];S.bld.pack=id||"";if(!p)return;const L=S.bld.lk,set=(k,v)=>{if(!L[k])S.bld.v[k]=v};
+  if(!L.ward){S.bld.v.ward="reference";S.bld.c.ward=p.out}
+  if(!L.acc){S.bld.v.acc=p.acc.slice(0,3);delete S.bld.c.acc}
+  if(!L.bmods){S.bld.v.bmods=p.mods.slice(0,2);delete S.bld.c.bmods}
+  const pi=findI(B_PLACE,p.place);if(pi>=0&&!L.place){S.bld.v.place=pi;delete S.bld.c.place}
+  const ei=findI(B_EMO,p.emo);if(ei>=0&&!L.emo){S.bld.v.emo=ei;delete S.bld.c.emo}
+  const si=findI(B_STYLE,p.style);if(si>=0&&!L.style){S.bld.v.style=si;delete S.bld.c.style;if(B_STYLE[si].x!=="e2")S.bld.eye="E1"}}
+function bSurprise(){const p=B_PACK[pickI(B_PACK.length)];bApplyPack(p.id);
+  ["sil","hsize","feat","torso","arms","legs","cause"].forEach(k=>{if(Math.random()<.75)bRoll(k);else if(!S.bld.lk[k])delete S.bld.v[k]});
+  if(!S.bld.lk.level)S.bld.v.level=Math.random()<.3?2:1;
+  if(!S.bld.lk.bg){S.bld.bgk=Math.random()<.55?"scene":"solid";if(S.bld.bgk==="scene"&&!S.bld.lk.smat)S.bld.v.smat=pickI(B_SMAT.length)}
+  ["brow","eyes","mouth","fx"].forEach(k=>{if(!S.bld.lk[k])delete S.bld.v[k]})}
+
+/* compiler hooks: omit set (budget), accessories + opt-in mods, model formats */
+const B_OMIT=new Set();
+const _bPh=bPh;bPh=k=>B_OMIT.has(k)?[]:_bPh(k);
+const _bParts=bParts;bParts=function(dna){const P=_bParts(dna);
+  const a=bPh("acc");let i=P.findIndex(x=>x[1].startsWith("Outfit:")||x[1]===FALLBACK);if(i<0)i=P.findIndex(x=>x[1]===E1||x[1]===E2)-1;
+  const add=[];if(a.length)add.push(["wear",`Wearable accessories: ${a.join(", ")}.`]);
+  const m=S.bld.modsOn?bPh("bmods"):[];if(m.length)add.push(["wear",`Deliberate additions on top of the identity: ${m.join(", ")}; everything else about the face, skin tone and hairline stays exactly as in the reference.`]);
+  P.splice(i+1,0,...add);return P};
+const B_TRIM=[["fx"],["style2"],["mat2"],["acc"],["parts"],["brow","eyes","mouth"],["time"],["torso","arms","legs"],["cause"]];
+const B_COMPACT=[[/Premium cinematic animated-film CGI, tactile collectible-toy aesthetic, /,""],[/; keep skin tone, eye color, brow shape and hairline so friends recognize the person instantly\./,"; keep the person instantly recognizable."],
+ [/The eyes stay photoreal and alive:[^.]*\./,"Eyes photoreal, glossy and alive, reference iris color; never button, bead, painted, 2D or anime eyes."],[/, with subtle handcrafted imperfections/,""],[/ Background slightly softer\./,""],[/, held or placed so it explains the moment/,""],
+ [/Transform the person in the reference into a highly stylized full-body 3D caricature collectible character\./,"Turn the person in the reference into a full-body 3D caricature collectible."],[/the instant just before the reaction peaks/,"just before the peak"]];
+const NEGI="button eyes, bead eyes, painted eyes, flat 2D eyes, anime eyes, extra people, duplicate person, text, watermark, logo, cropped head, cropped feet, motion lines, motion blur, deformed hands, extra fingers, chibi proportions, melted face, identity change, different face, pedestal, plinth, display base";
+bCompile=function(){B_OMIT.clear();let P=bParts(false),txt=P.map(x=>x[1]).join(" ");const dropped=[];
+  if(S.bld.trim)for(const g of B_TRIM){if(wc(txt)<=330)break;if(!g.some(k=>_bPh(k).length)||g.some(k=>bc(k)))continue;g.forEach(k=>B_OMIT.add(k));dropped.push(g.map(k=>t("m_"+k)).join("/"));P=bParts(false);txt=P.map(x=>x[1]).join(" ")}
+  B_OMIT.clear();
+  if(S.bld.fmt!=="rich"){P=P.map(([s,x])=>[s,B_COMPACT.reduce((y,[a,b])=>y.replace(a,b),x)]).filter(x=>x[1].trim());txt=P.map(x=>x[1]).join(" ")}
+  return {P,text:txt+(S.bld.fmt==="comfy"?"\n\nNEGATIVE\n"+NEGI+(lockNeg()?", "+lockNeg():""):""),dropped}};
+const _bWarn=bWarn;bWarn=function(text){const w=_bWarn(text.split("\n\nNEGATIVE")[0]);if(S.bld.modsOn&&_bPh("bmods").length)w.push("w_mods");return w};
+
+/* UI hooks */
+const _bMod=bMod;bMod=function(m){
+  if(m.k==="bmods")return `<div class="bmod"><div class="bmh"><span class="lbl">${t("m_bmods")} · ${t("bMax",{n:nf(2)})}<\/span><button class="ib" data-block="bmods" aria-pressed="${!!S.bld.lk.bmods}">🔒<\/button><\/div>
+   <label class="pill" style="width:fit-content"><input type="checkbox" id="bModsOn" ${S.bld.modsOn?"checked":""}> ${t("modsOn")}<\/label>
+   ${S.bld.modsOn?bOpts(m)+`<input class="bcust" data-bcust="bmods" value="${esc(S.bld.c.bmods||"")}" placeholder="${esc(t("bCustom"))}">`:`<div class="help">${t("modsOff")}<\/div>`}<\/div>`;
+  return _bMod(m)};
+const _renderBuild=renderBuild;renderBuild=function(){_renderBuild();const r=bCompile();
+  const hero=$("#v-build .hero");if(hero)hero.insertAdjacentHTML("beforeend",`<div class="panel" style="gap:8px"><div class="crow" style="justify-content:space-between"><h2 style="font-size:1.05rem">${t("bPacks")}<\/h2><button class="btn pri" id="bSurprise">${t("bSurprise")}<\/button><\/div>
+   <div class="help">${t("bPacksH")}<\/div>
+   ${BPG.map(([g,fa,en])=>`<div class="crow" style="gap:6px;align-items:flex-start"><span class="lbl" style="min-width:96px;padding-top:4px">${S.lang==="fa"?fa:en}<\/span><div class="opts" style="max-height:none;flex:1">${B_PACK.filter(p=>p.g===g).map(p=>`<button class="opt" data-bpack="${p.id}" aria-pressed="${S.bld.pack===p.id}">${esc(S.lang==="fa"?p.fa:p.en)}<\/button>`).join("")}<\/div><\/div>`).join("")}
+   ${S.bld.pack?`<div><button class="opt none" data-bpack="">✕ ${t("bPackNone")}<\/button><\/div>`:""}<\/div>`);
+  const out=$("#v-build .bout h2");if(out)out.insertAdjacentHTML("afterend",`<div class="crow"><span class="lbl">${t("bFmt")}<\/span><div class="seg">${["rich","compact","comfy"].map(f=>`<button data-bfmt="${f}" aria-pressed="${S.bld.fmt===f}">${t("f_"+f)}<\/button>`).join("")}<\/div>
+   <label class="pill"><input type="checkbox" id="bTrimOn" ${S.bld.trim?"checked":""}> ${t("bTrim")}<\/label><\/div>`);
+  if(S.bld.fmt==="comfy"){const x=$("#bText");if(x)x.insertAdjacentHTML("beforeend",`<br><br><b>NEGATIVE<\/b><br>${esc(NEGI)}`)}
+  if(r.dropped.length){const w=$("#v-build .bout .actions");if(w)w.insertAdjacentHTML("beforebegin",`<div class="warns"><div class="flag"><span>✂<\/span><span>${esc(t("w_trim",{x:r.dropped.join("، ")}))}<\/span><\/div><\/div>`)}};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest("#v-build"))return;const d=b.dataset;
+  if(d.bpack!=null){bApplyPack(d.bpack);save();renderBuild()}else if(b.id==="bSurprise"){bSurprise();save();renderBuild()}else if(d.bfmt){S.bld.fmt=d.bfmt;save();renderBuild()}});
+document.addEventListener("change",e=>{const x=e.target;if(x.id==="bModsOn"){S.bld.modsOn=x.checked;save();renderBuild()}if(x.id==="bTrimOn"){S.bld.trim=x.checked;save();renderBuild()}});
+
+/* character sheet: pose and outfit sheets */
+const _csCompile=csCompile;csCompile=function(){const c=S.bld.cs;if(c.type!=="pose"&&c.type!=="outfit")return _csCompile();
+  const dna=c.type==="outfit"?csDNA().replace(/Outfit: [^.]*\./,"").replace(/Wearable accessories: [^.]*\./,"").replace(/A complete, simple[^.]*\./,"").replace("; only the outfit is replaced by the one described below",""):csDNA(),bg=c.bg==="white"?"pure white (#FFFFFF)":c.bg==="grey"?"neutral light grey (#D9D9DC)":`${bgName(S.bld.bghex.toUpperCase())} (${S.bld.bghex.toUpperCase()})`;
+  const lab=c.labels?"Small clean labels under each figure, and nothing else written.":"No text, no labels, no numbers, no logos.";
+  let items;
+  if(c.type==="pose"){const n=c.poses,r=prng(n*101+(c.seed||7));const pk=a=>a[Math.floor(r()*a.length)].en;
+    items=Array.from({length:n},()=>`${pk(B_TORSO)}, ${pk(B_ARMS)}, ${pk(B_LEGS)}, with ${pk(B_EMO).split(",")[0]}`);}
+  else items=c.outfits.map(id=>BPK[id]).filter(Boolean).map(p=>`wearing ${p.out}${p.acc.length?", with "+p.acc.map(i=>B_ACC[i].en).join(" and "):""}`);
+  const n=items.length||1,cols=n<=4?n:n<=6?3:4,rows=Math.ceil(n/cols);
+  return [`Create a single character ${c.type==="pose"?"pose":"outfit"} sheet, aspect ratio ${c.ar}, divided into exactly ${rows} rows and ${cols} columns of equal cells with thin uniform gutters, showing the same character full body head to toe in every cell, fully visible with margin.`,
+   "Character DNA: "+dna,items.map((x,i)=>`- Cell (row ${Math.floor(i/cols)+1}, column ${i%cols+1}): ${x}.`).join("\n"),
+   `The face, proportions, hairstyle, materials and scale are identical in every cell${c.type==="pose"?", and so is the outfit":"; only the clothing changes"}; same soft even studio lighting.`,
+   `Background: solid ${bg} in every cell, completely flat and uniform, no scenery, no props. ${lab}`].join("\n\n")};
+const _renderCSheet=renderCSheet;renderCSheet=function(){const c=S.bld.cs;_renderCSheet();
+  const row=$("#v-csheet [data-cs=type]")?.parentElement;if(row)row.insertAdjacentHTML("beforeend",["pose","outfit"].map(v=>`<button data-cs="type" data-v="${v}" aria-pressed="${c.type===v}">${t("ct_"+v)}<\/button>`).join(""));
+  if(c.type==="pose"||c.type==="outfit"){const p=$("#v-csheet .cswrap .panel");
+    p.querySelectorAll(".bmod").forEach(x=>x.remove());const pr=[...p.querySelectorAll(".crow")].find(x=>x.querySelector('[data-cs="pose"]'));if(pr)pr.remove();
+    const ins=c.type==="pose"?`<div class="crow"><span class="lbl">${t("csN")}<\/span><div class="seg">${[4,6,8].map(v=>`<button data-cs="poses" data-v="${v}" aria-pressed="${c.poses===v}">${nf(v)}<\/button>`).join("")}<\/div><button class="ib" data-csroll="1">🎲<\/button><\/div>`
+     :`<div class="bmod"><span class="lbl">${t("csOutfits")} · ${nf(c.outfits.length)}<\/span><div class="opts" style="max-height:220px">${B_PACK.map(p=>`<button class="opt" data-csout="${p.id}" aria-pressed="${c.outfits.includes(p.id)}">${esc(S.lang==="fa"?p.fa:p.en)}<\/button>`).join("")}<\/div><\/div>`;
+    [...p.querySelectorAll(".crow")].find(x=>x.querySelector('[data-cs="type"]')).insertAdjacentHTML("afterend",ins)}};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||!b.closest("#v-csheet"))return;const d=b.dataset,c=S.bld.cs;
+  if(d.csroll){c.seed=rnd();save();renderCSheet()}
+  else if(d.csout){const j=c.outfits.indexOf(d.csout);if(j>=0)c.outfits.splice(j,1);else if(c.outfits.length<9)c.outfits.push(d.csout);save();renderCSheet()}});
+
+/* ===== E7 Tag Pack (app 1.9) — data from data/tags.json via tools/tags_build.py ===== */

@@ -1,0 +1,612 @@
+const B_STYLE=VB(`
+soft premium collectible vinyl toy|اسباب‌بازی کلکسیونی نرم|toy
+handmade claymation stop-motion puppet in the spirit of Aardman|کلی‌انیمیشن آردمنی|stop|e2
+eerie-cute stop-motion puppet in the spirit of Laika|عروسک استاپ‌موشن لایکایی|stop|e2
+absurdist lumpy plasticine claymation|کلی‌انیمیشن پوچ‌گرا|stop|e2
+high-end 3D animated feature film character|انیمیشن سینمایی سه‌بعدی|film
+1960s satirical magazine caricature brought into 3D|کاریکاتور مجله‌ای دهه‌ی ۶۰|print
+New Yorker style editorial caricature sculpture|ادیتوریال نیویورکری|print
+political-cartoon style grotesque figure, non-political|کاریکاتور مطبوعاتی|print
+oversized bobblehead character with a springy neck|بابل‌هد|toy
+hand-carved and painted wooden folk puppet|عروسک چوبی دست‌تراش|craft
+marionette string puppet with visible joints|عروسک خیمه‌شب‌بازی|craft
+felt and wool hand puppet|عروسک دستی نمدی|craft
+living bronze-cast character with a soft green patina|کاراکتر برنزی زنده|art
+classical marble-carved character with comic exaggeration|کاراکتر مرمری کلاسیک|art
+3D pop-art figure with bold flat colors and halftone texture|پاپ‌آرت سه‌بعدی|art
+designer art toy with chunky simplified forms|آرت‌تُی طراح|toy
+chibi super-deformed collectible figure|چیبی|toy
+retro tin wind-up toy|اسباب‌بازی کوکی حلبی|toy
+rubber squeeze toy|اسباب‌بازی لاستیکی فشاری|toy
+claymation miniature diorama character|کاراکتر مینیاتور دیوراما|stop|e2
+plush stuffed toy with stitched seams|عروسک پولیشی|craft
+knitted amigurumi doll|عروسک بافتنی آمیگورومی|craft
+paper-craft figure with folded paper planes|کاغذی و تاشده|craft
+glossy hard-plastic action figure with articulated joints|اکشن‌فیگور مفصل‌دار|toy
+sugar-sculpted fondant character|کاراکتر شکری فوندانت|craft
+museum-quality grotesque caricature sculpt come to life|کاریکاتور موزه‌ای زنده|art
+low-poly faceted 3D sculpture|لوپُلی|art
+voxel block figure|وُکسلی|art
+storybook watercolor character rendered in soft 3D|کتاب قصه در سه‌بعدی نرم|film
+Christmas-ornament style blown-glass figure|عروسک شیشه‌ای کریسمسی|craft
+`);
+const B_LEVEL=VB(`
+gently exaggerate|مهربان L1|L1
+boldly exaggerate|جدی L2|L2
+ruthlessly exaggerate|بی‌رحم L3|L3
+`);
+const B_FEAT=VB(`
+a huge bulbous nose|بینی پیازی بزرگ|nose
+a long pointed nose|بینی دراز و تیز|nose
+a tiny button nose|بینی دکمه‌ای ریز|nose
+a dramatic hooked nose|بینی عقابی دراماتیک|nose
+a wide flat nose|بینی پهن|nose
+an enormous jutting chin|چانه‌ی بیرون‌زده‌ی بزرگ|chin
+a tiny receding chin|چانه‌ی عقب‌رفته|chin
+a long pointed chin|چانه‌ی دراز و تیز|chin
+a square heroic jaw|فک چهارگوش قهرمانی|chin
+big flared ears|گوش‌های بزرگ و باز|ears
+tiny ears|گوش‌های ریز|ears
+huge bushy eyebrows|ابروهای پرپشت بزرگ|brows
+thin, highly arched eyebrows|ابروهای نازک و قوس‌دار|brows
+a huge wide grin|لبخند خیلی پهن|mouth
+enormous front teeth|دندان‌های جلوی بزرگ|mouth
+a tiny pursed mouth|دهان غنچه‌ای ریز|mouth
+full, exaggerated lips|لب‌های پر و اغراق‌شده|mouth
+a towering forehead|پیشانی بلند|forehead
+round apple cheeks|لپ‌های گرد|cheeks
+sharp hollow cheekbones|گونه‌های تیز و گود|cheeks
+very large eyes|چشم‌های خیلی درشت|eyes
+small narrow eyes|چشم‌های ریز و باریک|eyes
+heavy-lidded sleepy eyes|پلک‌های سنگین|eyes
+a wide jaw|فک پهن|chin
+exaggerated hair volume|حجم موی اغراق‌شده|hair
+an exaggerated beard or mustache volume, if present|ریش یا سبیل اغراق‌شده (اگر هست)|hair
+oversized glasses, if worn|عینک بزرگ‌شده (اگر هست)|acc
+a long thin neck|گردن دراز و باریک|neck
+a deep dimpled smile line|خط لبخند عمیق|mouth
+strong laugh lines and crow's feet|چین‌های خنده|eyes
+`);
+const B_HSIZE=VB(`
+a tiny head, clearly smaller than natural|سر ریز|s
+a slightly small head|سر کوچک|s
+a big head about a third of the body height|سر بزرگ|b
+a huge bobblehead about half the body height|سر بابل‌هدی|b
+a colossal head larger than the whole body|سر غول‌آسا|b
+`);
+const B_HSHAPE=VB(`
+egg-shaped oval, wide at the top and narrow at the jaw|تخم‌مرغی
+wide at the jaw and narrow at the crown|گلابی (فک پهن)
+two rounded lobes pinched narrow in the middle|دولوبی (کمر باریک)
+a hard cube with softened corners|مکعبی (کله‌شق)
+triangle pointing up|مثلث رو به بالا
+triangle pointing down|مثلث رو به پایین
+long tall rectangle|مستطیل بلند
+a huge round dome tapering to a narrow chin|گنبد بزرگ، چانه‌ی باریک
+a short wide rounded oval|لوبیایی
+perfectly round sphere|کره‌ی گرد
+squashed wide and flat from above|له‌شده از بالا (زیر فشار)
+stretched into an extremely long narrow oval with a hanging jaw|کشیده و دراز (قیافه‌ی دراز)
+a tiny cranium on top of a massive heavy jaw|جمجمه‌ی ریز، فک غول‌آسا
+an enormous high cranium over a small compact face|جمجمه‌ی بلند، صورت جمع‌وجور
+a tall pointed dome narrowing to a soft tip|گنبدی نوک‌تیز
+`);
+const B_SIL=VB(`
+a perfectly round ball-shaped body|توپی
+a pear-shaped body with narrow shoulders and wide hips|گلابی
+an inverted-triangle body with huge shoulders and a tiny waist|مثلث وارونه
+a tall thin pencil-like body|مدادی
+a short compact barrel body|بشکه‌ای
+a hunched question-mark body|علامت سؤال
+a puffed-up chest over a tiny lower body|سینه‌سپر
+a long sausage-like torso on short legs|سوسیسی
+a bean-shaped body|لوبیایی
+a body built like a stack of three rounded blocks|بلوکی
+a wobbly, jelly-soft body|ژله‌ای
+a body leaning like a tilted tower|کج مثل برج
+a coat-hanger body with square shoulders|چوب‌لباسی
+a body very wide at the chest and tapering to a narrow base|پهن بالا، باریک پایین
+an hourglass body|ساعت‌شنی
+a body curled into a tight little ball|مچاله
+a stretched rubber-band body|کشی
+a cube-shaped body|مکعبی
+an exaggerated heroic muscle torso on skinny legs|قهرمانی روی پای لاغر
+a fully slouched, boneless-looking body sagging into itself|ولو و بی‌استخوان
+a brute build: massive chest and shoulders, long heavy arms with huge knuckles, a small head on a thick neck and short bowed legs|تیپ زورگو
+an egghead build: a huge high cranium on a thin neck, narrow sloping shoulders, a hunched back and long delicate fingers|تیپ کله‌گنده‌ی فکور
+a slacker build: a low round belly, drooping shoulders, a deep S-curved spine and short legs|تیپ تنبل
+an aristocrat build: a tall vertically stretched body, a proud forward chest, a long thin neck, the chin projected and long elegant limbs|تیپ اشراف‌زاده
+a trickster build: a wiry agile body with a forward-craning neck, long arms, knock-knees and long flexible feet|تیپ حقه‌باز
+`);
+const B_PARTS=VB(`
+very short stubby limbs|دست‌وپای کوتاه و تپل|limbs
+long noodle-like limbs|دست‌وپای نودلی|limbs
+impossibly long spindly legs|پاهای خیلی دراز و باریک|limbs
+short legs and long dangling arms|پای کوتاه، دست دراز|limbs
+thick sausage-like limbs|دست‌وپای سوسیسی|limbs
+tiny hands|دست‌های ریز|hands
+oversized mitt-like hands|دست‌های دستکشی بزرگ|hands
+enormous expressive hands|دست‌های غول و پرحرف|hands
+tiny feet|پاهای ریز|feet
+comically oversized feet|پاهای خیلی بزرگ|feet
+no visible neck|بدون گردن|neck
+a long giraffe-like neck|گردن زرافه‌ای|neck
+narrow sloping shoulders|شانه‌های افتاده|shoulders
+very broad shoulders|شانه‌های خیلی پهن|shoulders
+`);
+const B_EMO=VB(`
+pure joy, eyes squeezed into happy crescents, mouth wide open in a laugh|شادی خالص|joy|bursting into full belly laughter, head thrown back
+smug satisfaction, one corner of the mouth curled up, chin raised|رضایت از خود|joy|the smug smirk widening into a slow self-satisfied nod
+proud triumph, chest out, beaming grin, eyebrows raised high|پیروزی و غرور|joy|fists up in a victory pose, beaming
+giddy excitement, wide sparkling eyes, hands clasped, shoulders up|ذوق‌زدگی|joy|bouncing on tiptoe with a squeal
+innocent delight, soft round eyes, small open-mouth smile|ذوق معصومانه|joy|clapping hands together with delight
+cheeky mischief, sideways grin, one eyebrow cocked|شیطنت|sly|a quick conspiratorial wink
+sly scheming, narrowed eyes, fingertips pressed together|نقشه‌کشی|sly|a slow evil grin spreading across the face
+fake innocence, wide eyes looking up, lips pressed into a tiny smile|معصومیت تقلبی|sly|whistling and looking away
+suspicion, one eye squinted, lips pursed sideways|شک|sly|leaning in close with both eyes narrowed to slits
+jealousy, sideways glare, lower lip pushed out, arms crossed|حسادت|sly|a full pouting glare with cheeks puffed
+boiling rage, red face, clenched teeth, veins of tension in the brow, fists tight|خشم جوشان|anger|exploding into a shout with arms flung wide
+irritation, flat stare, one eye twitching, tight-lipped|کلافگی|anger|a deep exasperated sigh with eyes rolled to the ceiling
+indignant outrage, gasping open mouth, hand on chest|برآشفتگی|anger|pointing furiously with a stamp of the foot
+grumpy sulk, deep frown, arms crossed, chin tucked|قهر و غرغر|anger|turning away with a loud huff
+cold contempt, half-lidded eyes, lip curled, looking down the nose|تحقیر سرد|anger|a slow dismissive turn of the head
+terror, eyes huge, pupils tiny, hair standing up, mouth in a silent scream|وحشت|fear|a full-body flinch with a scream
+nervous dread, tight grimace, eyes darting sideways, shoulders up to the ears|دلهره|fear|gulping hard as sweat beads form
+panic, both hands on cheeks, mouth stretched into a wide O|هول|fear|spinning on the spot looking for an exit
+startled shock, eyebrows shot up, jaw dropped|شوک|surprise|jumping back with arms raised
+stunned disbelief, frozen blank stare, mouth slightly open|ناباوری|surprise|blinking slowly with jaw fully dropped
+wonder and awe, glowing wide eyes, soft open mouth|حیرت و شگفتی|surprise|leaning forward with hands rising in awe
+deep sadness, trembling lower lip, glossy teary eyes, drooping shoulders|غم عمیق|sad|a huge wail with tears streaming
+dramatic sobbing, scrunched face, mouth in a wavy wail|گریه‌ی دراماتیک|sad|collapsing into a theatrical sob
+quiet disappointment, small frown, eyes looking down|ناامیدی آرام|sad|a long slow sigh with shoulders sinking
+lonely melancholy, distant gaze, tiny sad smile|دلتنگی|sad|resting the chin on a hand with a sigh
+cringe, teeth bared in a grimace, eyes squeezed, head pulled back|خجالت تلخ|awkward|shrinking down with the whole face scrunched
+awkward embarrassment, red cheeks, forced smile, eyes avoiding contact|معذب بودن|awkward|hiding the face behind both hands
+sheepish guilt, rubbing the back of the neck, crooked apologetic smile|گناه و شرمندگی|awkward|a deep embarrassed bow
+fake polite smile, eyes dead tired, smile frozen too wide|لبخند مصنوعی|awkward|the smile cracking at one corner
+confusion, one eyebrow up, head tilted, mouth twisted sideways|گیجی|odd|scratching the head with a big question-shaped tilt
+overthinking, eyes rolled up, finger tapping the chin|فکر زیاد|odd|eyes spinning as the head tilts further
+zoned-out daydream, unfocused eyes, slack smile|غرق در خیال|odd|drifting with eyes half closed and a dreamy smile
+deep sleepiness, heavy lids half closed, mouth in a slow yawn|خواب‌آلودگی|tired|a giant jaw-cracking yawn
+total exhaustion, sagging face, eye bags, arms hanging limp|خستگی مطلق|tired|sliding down into a boneless slump
+caffeine-wired jitters, eyes too wide, frozen grin, tense shoulders|شوک کافئین|tired|vibrating with a manic grin
+disgust, nose wrinkled, tongue out, head recoiling|چندش|disgust|gagging and recoiling with hands up
+squeamish revulsion, lips curled, eyes squinted, leaning away|اکراه|disgust|a full-body shudder
+lovestruck, dreamy half-closed eyes, flushed cheeks, soft smile|عاشق‌شدگی|love|melting into a swoon with hands on the cheeks
+pleading puppy eyes, glossy upturned eyes, hands clasped|التماس|love|dropping to the knees with clasped hands
+warm affection, gentle closed-eye smile, head tilted|محبت|love|opening the arms for a hug
+shy crush, peeking from under the lashes, bitten lip|خجالت عاشقانه|love|turning bright red and looking away
+cocky swagger, chin up, half smile, one shoulder dropped|خودشیفتگی و ادا|smug|a slow confident lean with finger guns
+arrogant superiority, eyes closed, nose up, hand on chest|تکبر|smug|turning the nose even higher with a sniff
+diva drama, hand on forehead, head thrown back|ادای دیوا|smug|a dramatic swoon into an invisible fainting couch
+hangry fury, glare locked on food, teeth clenched|گرسنگیِ عصبی|anger|a ferocious bite at the air
+sneaky stealth, crouched, eyes darting, finger to lips|دزدکی|sly|tiptoeing one exaggerated step further
+deadpan indifference, flat mouth, eyelids at half mast|بی‌تفاوتی مطلق|odd|a single slow blink
+manic glee, huge toothy grin, eyes wild|شادی دیوانه‌وار|joy|cackling with hands rubbing together
+brave determination, set jaw, narrowed focused eyes|عزم و جسارت|joy|charging forward with a battle cry
+heroic pose pride, wind in the hair, gazing into the distance|غرور قهرمانانه|smug|planting fists on hips as a cape-like flap of clothing lifts
+grumbling old-soul annoyance, mouth scrunched, eyebrows knitted|غرغروی پیر|anger|shaking a fist at the sky
+bashful giggle, hand over mouth, eyes curved|ریز خندیدن|joy|doubling over in muffled giggles
+smirking skepticism, one brow raised, arms folded|تردید پوزخندی|sly|a slow unimpressed shake of the head
+shocked offense, hand flying to the chest, mouth agape|دلخوری شوکه|surprise|stepping back with a gasp
+nostalgic tenderness, soft misty eyes, small smile|نوستالژی|love|hugging oneself with closed eyes
+victorious gloating, eyes closed, laughing upward|پیروزیِ کُرکُری|smug|a triumphant laugh at the sky
+nauseous queasiness, green-tinged cheeks, puffed cheeks|حالت تهوع|disgust|cheeks puffing to the limit
+sneezing build-up, nostrils flared, eyes squinting, head tilting back|در آستانه‌ی عطسه|odd|the explosive sneeze
+`);
+const B_BROW=VB(`
+both brows shot up high|ابروها بالا
+brows knitted hard together|ابروهای گره‌خورده
+one brow raised high|یک ابرو بالا
+brows slanted down in anger|ابروهای خشمگین
+brows tilted up in worry|ابروهای نگران
+brows relaxed and soft|ابروهای آرام
+brows wiggling unevenly|ابروهای ناهماهنگ
+brows pressed low over the eyes|ابروهای پایین و سنگین
+one brow up, one down|یکی بالا یکی پایین
+brows arched in delight|ابروهای قوسیِ ذوق
+brows twitching|ابروهای پرش‌دار
+brows lifted in innocence|ابروهای معصوم
+`);
+const B_EYES=VB(`
+eyes wide open, staring|چشم‌های گرد و خیره
+eyes squeezed shut|چشم‌های محکم بسته
+happy crescent eyes|چشم‌های هلالی شاد
+eyes half-lidded and bored|پلک‌های نیمه‌باز بی‌حوصله
+side-eye glance|نگاه زیرچشمی
+eyes rolled up to the ceiling|چشم‌ها رو به سقف
+eyes darting sideways|نگاه دودو
+glossy teary eyes|چشم‌های اشکی
+one eye squinting|یک چشم تنگ
+eyes looking up pleadingly|نگاه التماسی رو به بالا
+cross-eyed focus on the nose|چپ‌شدن چشم‌ها
+dreamy unfocused gaze|نگاه رویایی
+intense narrow glare|نگاه تیز و خیره
+winking|چشمک
+`);
+const B_MOUTH=VB(`
+mouth wide open in a laugh|دهان باز از خنده
+huge toothy grin|نیش باز
+tight-lipped flat line|لب‌های بسته و صاف
+pout with the lower lip pushed out|لب ورچیده
+mouth in a wide O|دهان O شکل
+teeth clenched in a grimace|دندان‌های به‌هم‌فشرده
+crooked half smile|لبخند کج
+wavy trembling mouth|دهان لرزان
+tongue sticking out|زبان بیرون
+lips pursed sideways|لب‌های کج‌شده
+jaw dropped|فک افتاده
+mid-yell with mouth stretched wide|وسط فریاد
+whistling innocently|سوت‌زدن معصومانه
+biting the lower lip|گاز گرفتن لب پایین
+slow yawn|خمیازه
+smug closed-mouth smirk|پوزخند
+frozen polite smile|لبخند یخ‌زده
+cheeks puffed full of air|لپ‌های پر از باد
+gasping|نفس‌بریده
+mouth scrunched to one side|دهان جمع‌شده به یک طرف
+`);
+const B_FX=VB(`
+beads of sweat on the forehead|قطره‌های عرق
+tears welling up|اشک در چشم
+rosy blushing cheeks|سرخی گونه
+a single tear rolling down|یک قطره اشک
+nostrils flared|پره‌های باز بینی
+a vein-free red flush of anger|سرخیِ خشم
+cheeks puffed|لپ باد کرده
+lower lip trembling|لرزش لب پایین
+head tilted to one side|سر کج
+head thrown back|سر به عقب
+chin tucked down|چانه پایین
+hair standing on end|موهای سیخ‌شده
+`);
+const B_TORSO=VB(`
+torso leaning far forward|تنه خم به جلو
+torso leaning back|تنه به عقب
+hunched and curled forward|قوز
+chest puffed out|سینه‌سپر
+twisted at the waist|پیچ در کمر
+crouched low|خم و جمع
+standing perfectly rigid|خشک و صاف
+slumped and sagging|ولو
+bent sideways in a big curve|خم به پهلو
+mid-jump with the torso stretched|وسط پرش
+`);
+const B_ARMS=VB(`
+arms crossed tightly|دست به سینه
+hands on hips|دست به کمر
+arms flung wide open|دست‌ها کاملاً باز
+both fists raised in victory|مشت‌ها بالا
+hands clasped under the chin|دست‌ها زیر چانه
+both hands on the cheeks|دست‌ها روی گونه
+hands covering the eyes, peeking through fingers|دست جلوی چشم، دزدکی نگاه
+one finger pointing dramatically|اشاره‌ی دراماتیک
+finger guns|تفنگ انگشتی
+rubbing hands together|مالیدن دست‌ها
+scratching the head|خاراندن سر
+facepalm|دست به پیشانی
+hand on the chest|دست روی سینه
+arms dangling limp|دست‌ها آویزان
+thumbs up|لایک با شست
+shrugging with palms up|شانه بالا انداختن
+hugging oneself|بغل کردن خود
+hands in pockets|دست در جیب
+one hand behind the head|دست پشت سر
+arms raised in surrender|دست‌ها بالا به نشانه‌ی تسلیم
+fists clenched at the sides|مشت‌های گره‌کرده
+waving both hands frantically|تکان دادن دیوانه‌وار دست‌ها
+fingertips pressed together|نوک انگشت‌ها به هم
+hand cupped to the ear|دست پشت گوش
+saluting|سلام نظامی
+`);
+const B_LEGS=VB(`
+feet planted wide apart|پاها باز و محکم
+knees knocked together|زانوها به هم
+tiptoeing|روی نوک پا
+one knee raised mid-step|یک زانو بالا
+stomping one foot|پا کوبیدن
+kneeling|زانو زده
+sitting on the ground cross-legged|چهارزانو روی زمین
+legs crossed while standing|پا روی پا ایستاده
+mid-run with legs blurred into a wide stride|وسط دویدن با گام بلند
+jumping with both feet off the ground|هر دو پا روی هوا
+legs buckling|زانوهای خالی‌شده
+one foot turned inward shyly|نوک پا رو به داخل
+heels together, toes apart|پاشنه‌ها به هم
+squatting low|چمباتمه
+leaning on one leg|وزن روی یک پا
+`);
+const B_CAUSE=VB(`
+a phone has just buzzed with bad news|گوشی خبر بد داده
+someone just out of frame called the character's name|کسی صدایش زده
+the character has just seen the price tag|قیمت را دیده
+the character just realized they forgot something important|یادش آمده چیزی را جا گذاشته
+a camera flash has just gone off|فلاش دوربین زده شده
+the character has just tasted something unexpected|مزه‌ی غیرمنتظره چشیده
+a surprise party has just jumped out off-frame|مهمانی سورپرایز
+the alarm clock has just rung far too early|زنگ ساعت صبح زود
+the character just stepped on something squishy|پا روی چیز نرم گذاشته
+the boss has just walked in off-frame|رئیس وارد شده
+the character just won something|برنده شده
+a spider has just dropped down in front of the face|عنکبوت جلوی صورت آمده
+the character just heard their own voice recording|صدای خودش را شنیده
+the Wi-Fi has just dropped|وای‌فای قطع شده
+the character just saw their exam result|نتیجه‌ی امتحان
+the last slice of pizza is being taken off-frame|برش آخر پیتزا
+a compliment has just landed|تعریف شنیده
+a gust of wind has just hit|باد شدید
+the character just sent a message to the wrong person|پیام به آدم اشتباه
+the elevator doors are closing just in front of them|در آسانسور بسته می‌شود
+the character has just been tagged in an awful photo|تگ در عکس افتضاح
+the coffee machine just broke|قهوه‌ساز خراب شد
+the character has just noticed everyone is watching|همه دارند نگاه می‌کنند
+a delivery just arrived|بسته رسید
+the character is about to give a speech|در آستانه‌ی سخنرانی
+`);
+const B_GAG=VB(`
+a melting ice-cream cone|بستنی قیفی
+a tiny ringing smartphone|گوشی کوچک
+a steaming coffee mug|لیوان قهوه
+a burnt slice of toast|نان تست سوخته
+a rubber duck|اردک لاستیکی
+a giant lollipop|آب‌نبات چوبی بزرگ
+a deflating party balloon|بادکنک در حال خالی شدن
+an alarm clock|ساعت زنگ‌دار
+a single banana|یک موز
+a paper crown|تاج کاغذی
+a tiny trophy|جام کوچک
+a houseplant in a pot|گلدان گیاه
+a dripping umbrella|چتر خیس
+a stack of paperwork|پشته‌ی کاغذ
+a microphone|میکروفن
+a wobbly jelly on a plate|ژله‌ی لرزان
+a bouquet of flowers|دسته‌گل
+a game controller|دسته‌ی بازی
+a slice of watermelon|برش هندوانه
+a teacup|فنجان چای
+a selfie stick|مونوپاد
+a magnifying glass|ذره‌بین
+a tangled ball of yarn|کلاف درهم
+a sandwich|ساندویچ
+a balloon dog|سگ بادکنکی
+a skateboard|اسکیت‌بورد
+a paper airplane|هواپیمای کاغذی
+a pair of dumbbells|دمبل
+a takeaway noodle box|ظرف نودل
+a guitar|گیتار
+`);
+const B_MAT=VB(`
+smooth matte polymer clay|خمیر پلیمری مات|clay
+heavy plasticine with visible thumbprints|پلاستیسین با جای انگشت|clay
+soft pastel clay|خمیر پاستلی|clay
+air-dry clay with a chalky finish|خمیر خشک‌شونده|clay
+soft felt with fine fibers|نمد نرم|textile
+needle-felted wool|پشم نمدی‌شده|textile
+chunky hand-knitted wool|بافتنی درشت|textile
+crochet yarn|قلاب‌بافی|textile
+fluffy mohair|موهر پفی|textile
+plush minky fabric|پولیش|textile
+crushed velvet|مخمل|textile
+quilted puffer fabric|پافر لایه‌دار|textile
+sherpa fleece|پشم شرپا|textile
+stitched denim patchwork|وصله‌ی جین|textile
+glossy vinyl|وینیل براق|toy
+soft matte vinyl|وینیل مات|toy
+squishy rubber|لاستیک نرم|toy
+fine open-cell soft foam with a matte velvety surface|فوم نرم مخملی|toy
+smooth hard plastic|پلاستیک سخت|toy
+painted tin|حلبی رنگی|toy
+inflatable balloon latex|بادکنکی|toy
+hand-painted porcelain|چینی نقاشی‌شده|precious
+unglazed bisque ceramic|سرامیک بیسکویتی|precious
+glossy glazed ceramic|سرامیک لعابی|precious
+polished bronze|برنز صیقلی|precious
+carved marble|مرمر تراش‌خورده|precious
+gold-leaf kintsugi ceramic|کینتسوگی|precious
+carved wood with visible grain|چوب تراش‌خورده|craft
+painted folk-art wood|چوب رنگی سنتی|craft
+folded paper and cardstock|کاغذ و مقوا|craft
+papier-mâché|پاپیه‌ماشه|craft
+cardboard|کارتن|craft
+woven straw|حصیر|craft
+soft moss and leaves|خزه و برگ|craft
+glossy fondant icing|فوندانت|sweet
+gummy jelly|ژله‌ای|sweet
+chocolate|شکلات|sweet
+marzipan|مارسیپان|sweet
+frosted glass|شیشه‌ی مات|precious
+LEGO-like plastic bricks without logos|آجرهای پلاستیکی|toy
+soap-carved|صابونی تراش‌خورده|craft
+`);
+const RISKYMAT=/porcelain|ceramic|bronze|marble|glass|tin|kintsugi|gummy|chocolate|soap|bricks/;
+const B_PLACE=VB(`
+a cozy cluttered kitchen|آشپزخانه‌ی شلوغ|home
+a messy teenager bedroom|اتاق‌خواب درهم|home
+a living room on movie night|پذیرایی شب فیلم|home
+a tiny bathroom in the morning rush|حمام کوچک صبح شلوغ|home
+a balcony full of plants|بالکن پرگلدان|home
+a family dinner table|میز شام خانوادگی|home
+a laundry room avalanche|اتاق رخت‌شویی|home
+a garage workshop|کارگاه گاراژ|home
+an open-plan office|دفتر کار باز|work
+a boring meeting room|اتاق جلسه|work
+a cramped startup desk|میز استارتاپ|work
+a busy restaurant kitchen|آشپزخانه‌ی رستوران|work
+a hair salon|آرایشگاه|work
+a classroom|کلاس درس|work
+a library|کتابخانه|work
+a hospital waiting room|اتاق انتظار|work
+a recording studio|استودیوی ضبط|work
+a TV news set|استودیوی خبر|work
+a construction site|کارگاه ساختمانی|work
+a science lab|آزمایشگاه|work
+a crowded subway car|واگن مترو|city
+a traffic jam at rush hour|ترافیک ساعت شلوغی|city
+a rainy bus stop|ایستگاه اتوبوس بارانی|city
+a street food market at night|بازار غذای خیابانی|city
+an old covered bazaar with arched brick ceilings|بازار سرپوشیده‌ی قدیمی|city
+a traditional Persian teahouse|قهوه‌خانه‌ی سنتی|city
+a rooftop at sunset|پشت‌بام هنگام غروب|city
+a laundromat|لباسشویی سکه‌ای|city
+a supermarket aisle|راهروی سوپرمارکت|city
+a coffee shop|کافه|city
+a gym|باشگاه|city
+a shopping mall|مرکز خرید|city
+a barber shop|سلمانی|city
+a car wash|کارواش|city
+a parking garage|پارکینگ طبقاتی|city
+a city park with pigeons|پارک شهر با کبوترها|city
+an airport security line|صف امنیت فرودگاه|travel
+an airplane cabin|کابین هواپیما|travel
+a train station platform|سکوی ایستگاه قطار|travel
+a hotel lobby|لابی هتل|travel
+a roadside stop on a road trip, beside a full-size parked car|توقف کنار جاده، کنار ماشین|travel
+a camping tent|چادر کمپ|travel
+a crowded beach|ساحل شلوغ|travel
+a ski slope|پیست اسکی|travel
+a souvenir shop|مغازه‌ی سوغاتی|travel
+a cruise ship deck|عرشه‌ی کشتی|travel
+a lush forest|جنگل انبوه|nature
+a desert with cacti|بیابان با کاکتوس|nature
+a snowy mountain peak|قله‌ی برفی|nature
+a flower field|دشت گل|nature
+a jungle river|رودخانه‌ی جنگلی|nature
+an underwater coral reef|صخره‌ی مرجانی زیر آب|nature
+a farm with animals|مزرعه با حیوانات|nature
+a volcanic island|جزیره‌ی آتشفشانی|nature
+a rainy autumn street|خیابان پاییزی بارانی|nature
+a moonlit lake|دریاچه‌ی مهتابی|nature
+a birthday party|جشن تولد|leisure
+a wedding dance floor|پیست رقص عروسی|leisure
+a karaoke bar|کارائوکه|leisure
+a bowling alley|بولینگ|leisure
+an amusement park|شهربازی|leisure
+a cinema|سینما|leisure
+a concert stage|صحنه‌ی کنسرت|leisure
+a football stadium|ورزشگاه فوتبال|leisure
+a swimming pool|استخر|leisure
+a video game arcade|گیم‌نت|leisure
+a picnic in the park|پیک‌نیک|leisure
+a fashion runway|سکوی فشن‌شو|leisure
+a medieval castle hall|تالار قلعه‌ی قرون وسطایی|fantasy
+a wizard's cluttered tower|برج شلوغ جادوگر|fantasy
+a dragon's treasure cave|غار گنج اژدها|fantasy
+an enchanted mushroom forest|جنگل قارچی جادویی|fantasy
+a cyberpunk neon alley|کوچه‌ی نئونی سایبرپانک|fantasy
+a steampunk workshop|کارگاه استیم‌پانک|fantasy
+a space station|ایستگاه فضایی|fantasy
+an alien planet|سیاره‌ی بیگانه|fantasy
+a pirate ship|کشتی دزدان دریایی|fantasy
+a haunted house|خانه‌ی جن‌زده|fantasy
+a candy land|سرزمین آب‌نبات|fantasy
+an ancient temple ruin|ویرانه‌ی معبد باستانی|fantasy
+`);
+const B_TIME=VB(`
+bright morning light|صبح روشن
+noon sunshine|ظهر آفتابی
+golden sunset|غروب طلایی
+blue hour dusk|گرگ‌ومیش
+night with warm lamps|شب با چراغ‌های گرم
+light rain|باران ملایم
+gentle snowfall|برف آرام
+soft fog|مه نرم
+cheerful festive lights|چراغ‌های جشن
+stormy sky outside the windows|آسمان طوفانی
+`);
+const B_SMAT=VB(`
+handmade plasticine|خمیری
+handmade felt-and-wool|نمدی
+handmade soft-foam|فومی
+high-end 3D animated-film|سه‌بعدی سینمایی
+folded paper and cardboard|کاغذی
+knitted and crocheted|بافتنی
+carved and painted wood|چوبی
+interlocking plastic brick|آجر پلاستیکی
+sugar and candy|شیرینی و آب‌نبات
+`);
+const B_DENS=VB(`
+kept minimal with only a few key props|مینیمال
+moderately detailed with plenty of props|متوسط
+richly detailed with many proportionate props|خیلی شلوغ
+`);
+const B_LIGHT=VB(`
+soft studio key light with a gentle rim light separating hair and shoulders|استودیوی نرم
+warm golden-hour light|نور طلایی
+cool soft rim light with a warm key|ریم سرد
+soft even overcast light|نور ابری یکنواخت
+gentle neon accents over soft key light|نئون ملایم
+cozy warm lamplight|نور گرم چراغ
+bright cheerful high-key light|روشن و شاد
+moody but soft low-key light that keeps the face readable|کم‌نور ولی خوانا
+`);
+const B_ANGLE=VB(`
+eye-level front view|روبه‌رو (خنثی)
+slight three-quarter view|سه‌رخ ملایم
+slightly low heroic angle|زاویه‌ی کمی پایین
+slightly high angle looking down|زاویه‌ی کمی بالا
+low angle looking up, so the character looks powerful, smug and overbearing, full body still in frame|پایین به بالا (قدرت و غرور)
+high angle looking down, so the character looks small, helpless and vulnerable, full body still in frame|بالا به پایین (کوچکی و بیچارگی)
+a slight dutch tilt for comic unease, full body still in frame|کج (اضطراب کمیک)
+`);
+const B_AR=VB(`
+4:5|4:5
+9:16|9:16
+1:1|1:1
+16:9|16:9
+`);
+const B_WARD=[["reference","w_reference"],["fallback","w_fallback"],["signature","w_signature"],["closet","w_closet"],["knit","w_knit"],["oversize","w_oversize"],["drape","w_drape"],["tee","w_tee"]];
+
+/* module table: k, section, options, max (multi), quick (shown in quick mode), custom (free text) */
+const BM=[
+ {k:"level",s:"face",o:B_LEVEL,q:1,def:1},{k:"feat",s:"face",o:B_FEAT,max:3,c:1},
+ {k:"emo",s:"face",o:B_EMO,q:1,c:1},{k:"brow",s:"face",o:B_BROW},{k:"eyes",s:"face",o:B_EYES},{k:"mouth",s:"face",o:B_MOUTH},{k:"fx",s:"face",o:B_FX,max:3},
+ {k:"hsize",s:"head",o:B_HSIZE,q:1},{k:"hshape",s:"head",o:B_HSHAPE},
+ {k:"sil",s:"body",o:B_SIL,q:1,c:1},{k:"parts",s:"body",o:B_PARTS,max:4},
+ {k:"torso",s:"pose",o:B_TORSO},{k:"arms",s:"pose",o:B_ARMS,c:1},{k:"legs",s:"pose",o:B_LEGS},
+ {k:"ward",s:"wear",special:"ward",q:1,c:1},
+ {k:"style",s:"mat",o:B_STYLE,q:1,c:1},{k:"style2",s:"mat",o:B_STYLE},{k:"mat",s:"mat",o:B_MAT,q:1,c:1},{k:"mat2",s:"mat",o:B_MAT},
+ {k:"cause",s:"world",o:B_CAUSE,c:1},{k:"gag",s:"world",o:B_GAG,c:1},
+ {k:"bg",s:"world",special:"bg",q:1},{k:"place",s:"world",o:B_PLACE,q:1,c:1},{k:"time",s:"world",o:B_TIME},{k:"smat",s:"world",o:B_SMAT},{k:"dens",s:"world",o:B_DENS},
+ {k:"light",s:"render",o:B_LIGHT},{k:"angle",s:"render",o:B_ANGLE},{k:"ar",s:"render",o:B_AR}];
+const BMK=Object.fromEntries(BM.map(m=>[m.k,m]));
+const BSEC=[["face","#F2A93B"],["head","#E8483B"],["body","#4FC3E8"],["pose","#1F8A5B"],["wear","#E2B04A"],["mat","#7A5BC7"],["world","#5F8F5A"],["render","#9AA3AE"]];
+const BSC=Object.assign({look:"#7A5BC7",story:"#C84B31"},Object.fromEntries(BSEC));   /* look/story stay as colors of compiled parts */
+
+Object.assign(T.fa,{build:"کارگاه",csheet:"کاراکتر شیت",
+ bTitle:"کارگاه کاراکتر",bSub:"هر بخش را خودت انتخاب کن، یا از خانه‌ی «سفارشی» هر چیزی را که در فهرست نیست به انگلیسی بنویس. بندهای هویت، چشم زنده و قاب تمام‌قد همیشه خودکار اضافه می‌شوند.",
+ bQuick:"سریع",bFull:"کامل",bAll:"🎲 همه",bReset:"از نو",bNone:"—",bCustom:"سفارشی (انگلیسی)",bLock:"قفل",bDice:"قرعه",bOut:"پرامپت ساخته‌شده",
+ bCopyV:"کپی بسته‌ی ویدیو",bToSheet:"ساختن کاراکتر شیت",bRecipe:"دستور",bRecipeH:"کل ترکیب در یک کد کوتاه؛ برای ذخیره یا فرستادن به دیگران.",bLoad:"بارگذاری",bMax:"حداکثر {n}",
+ sec_look:"سبک و شدت",sec_head:"سر",sec_face:"چهره، اغراق و احساس",sec_body:"بدن و تناسب",sec_pose:"ژست",sec_story:"لحظه و شیء",sec_wear:"لباس",sec_mat:"سبک و متریال کاراکتر",sec_world:"موقعیت و صحنه",sec_render:"نور و قاب",bFrom:"از پرامپت {id} باز شد؛ هر بخش را عوض کن",
+ m_style:"سبک کاریکاتور",m_style2:"سبک دوم (چاشنی)",m_level:"شدت بی‌رحمی",m_feat:"ویژگی‌های اغراق‌شده",m_hsize:"اندازه‌ی سر",m_hshape:"شکل سر",m_emo:"احساس",m_brow:"ابرو",m_eyes:"چشم و نگاه",m_mouth:"دهان",m_fx:"جزئیات چهره",
+ m_sil:"سیلوئت بدن",m_parts:"تناسب اعضا",m_torso:"تنه",m_arms:"دست‌ها",m_legs:"پاها",m_cause:"علت (لحظه)",m_gag:"شیء گگ",m_ward:"لباس",m_mat:"متریال کاراکتر",m_mat2:"متریال دوم (جزئیات)",
+ m_bg:"پس‌زمینه",m_place:"مکان صحنه",m_time:"ساعت و هوا",m_smat:"متریال صحنه",m_dens:"شلوغی صحنه",m_light:"نور",m_angle:"زاویه",m_ar:"نسبت تصویر",m_eye:"نوع چشم",
+ bgSolid:"رنگ تخت",bgScene:"صحنه",clothReal:"لباس واقعی",clothMat:"لباس از همان متریال",
+ w_e2style:"چشم مجسمه‌ای E2 فقط با سبک‌های استاپ‌موشن و کلی‌انیمیشن جواب می‌دهد.",w_e2mat:"چشم E2 روی این متریال شباهت را بیشتر به خطر می‌اندازد.",w_mat:"صورت از این متریال ممکن است شباهت را کم کند؛ سطح را پایین‌تر بگذار.",
+ w_tiny:"سر ریز در کنار L3 احتمال گم‌شدن شباهت را بالا می‌برد.",w_long:"پرامپت بلند است؛ بعضی مدل‌ها انتهای آن را نادیده می‌گیرند. چند جزئیات را حذف کن.",w_fa:"متن سفارشی را به انگلیسی بنویس؛ مدل‌ها فارسی را در دستور خوب نمی‌فهمند.",w_bgward:"رنگ لباس به رنگ پس‌زمینه نزدیک است.",
+ csTitle:"کاراکتر شیت",csSub:"همان کاراکتر را از چند نما، با چند احساس، یا در یک مدل‌شیت کامل بساز. بهترین رفرنس دوم برای ویدیو و برای ساختن ادامه‌ی ماجرای کاراکتر.",
+ csSrc:"منبع کاراکتر",cs_build:"از کارگاه",cs_lib:"از کتابخانه",cs_raw:"خام از روی عکس",csType:"نوع شیت",ct_turn:"Turnaround",ct_expr:"احساس‌ها",ct_model:"مدل‌شیت کامل",
+ csViews:"تعداد نما",csPose:"ژست پایه",cp_a:"A-pose",cp_t:"T-pose",cp_n:"ایستاده‌ی طبیعی",csLabels:"برچسب نماها",csBg:"پس‌زمینه",cb_white:"سفید",cb_grey:"خاکستری خنثی",cb_build:"رنگ کارگاه",
+ csEmo:"احساس‌ها (روی هر کدام بزن)",csFrame:"قاب هر خانه",cf_full:"تمام‌قد",cf_head:"سر و شانه",csGrid:"شبکه",csSwatch:"نوار پالت لباس",csRawStyle:"سبک",csLibId:"شماره‌ی پرامپت",csDna:"DNA کاراکتر",
+ w_labels:"متن در خروجی مدل‌ها اغلب خراب می‌شود؛ بدون برچسب امن‌تر است.",csTip:"نکته: خروجی Turnaround را کنار عکس اصلی به‌عنوان رفرنس دوم به مدل ویدیو یا تصویر بده تا کاراکتر در صحنه‌های بعدی ثابت بماند.",on:"روشن",off:"خاموش"});
+Object.assign(T.en,{build:"Workshop",csheet:"Character Sheet",
+ bTitle:"Character Workshop",bSub:"Choose every part yourself, or type anything that is not listed into a Custom box, in English. The identity clause, living eyes and full-body framing are always added for you.",
+ bQuick:"Quick",bFull:"Full",bAll:"🎲 All",bReset:"Start over",bNone:"—",bCustom:"Custom (English)",bLock:"Lock",bDice:"Roll",bOut:"Built prompt",
+ bCopyV:"Copy video pack",bToSheet:"Make a character sheet",bRecipe:"Recipe",bRecipeH:"The whole combination as one short code, to keep or to send to someone.",bLoad:"Load",bMax:"max {n}",
+ sec_look:"Style & intensity",sec_head:"Head",sec_face:"Face, exaggeration & emotion",sec_body:"Body & proportions",sec_pose:"Pose",sec_story:"Moment & object",sec_wear:"Outfit",sec_mat:"Character style & material",sec_world:"Situation & scene",sec_render:"Light & framing",bFrom:"Opened from prompt {id}; change any section",
+ m_style:"Caricature style",m_style2:"Second style (a touch)",m_level:"Ruthlessness",m_feat:"Exaggerated features",m_hsize:"Head size",m_hshape:"Head shape",m_emo:"Emotion",m_brow:"Brows",m_eyes:"Eyes & gaze",m_mouth:"Mouth",m_fx:"Face details",
+ m_sil:"Body silhouette",m_parts:"Proportions",m_torso:"Torso",m_arms:"Arms",m_legs:"Legs",m_cause:"Cause (the moment)",m_gag:"Gag object",m_ward:"Outfit",m_mat:"Character material",m_mat2:"Second material (details)",
+ m_bg:"Background",m_place:"Scene location",m_time:"Time & weather",m_smat:"Scene material",m_dens:"Scene density",m_light:"Light",m_angle:"Angle",m_ar:"Aspect ratio",m_eye:"Eye type",
+ bgSolid:"Solid colour",bgScene:"Scene",clothReal:"Real clothing",clothMat:"Clothing in the same material",
+ w_e2style:"Sculpted E2 eyes only suit the stop-motion and claymation styles.",w_e2mat:"E2 eyes on this material put the likeness at extra risk.",w_mat:"A face in this material may lose likeness; consider a lower level.",
+ w_tiny:"A tiny head at L3 makes losing the likeness more likely.",w_long:"The prompt is long; some models ignore its end. Drop a few details.",w_fa:"Write custom text in English; models follow Persian instructions poorly.",w_bgward:"The outfit colour is close to the background.",
+ csTitle:"Character Sheet",csSub:"Show the same character from several views, with several emotions, or as a full model sheet. The best second reference for video and for the character's next scenes.",
+ csSrc:"Character source",cs_build:"From the Workshop",cs_lib:"From the library",cs_raw:"Raw from the photo",csType:"Sheet type",ct_turn:"Turnaround",ct_expr:"Expressions",ct_model:"Full model sheet",
+ csViews:"Views",csPose:"Base pose",cp_a:"A-pose",cp_t:"T-pose",cp_n:"Natural stance",csLabels:"View labels",csBg:"Background",cb_white:"White",cb_grey:"Neutral grey",cb_build:"Workshop colour",
+ csEmo:"Emotions (tap to toggle)",csFrame:"Cell framing",cf_full:"Full body",cf_head:"Head & shoulders",csGrid:"Grid",csSwatch:"Outfit palette strip",csRawStyle:"Style",csLibId:"Prompt number",csDna:"Character DNA",
+ w_labels:"Models often garble text; no labels is safer.",csTip:"Tip: give the Turnaround output to the video or image model as a second reference next to the original photo, so the character stays consistent in later scenes.",on:"On",off:"Off"});
+
+/* ---------- state ---------- */
+const BDEF={mode:"quick",v:{level:1},c:{},lk:{},eye:"E1",cloth:"real",bgk:"solid",bghex:"#BDE8D0",seed:0,
+ cs:{src:"build",type:"turn",views:4,pose:"a",labels:false,bg:"white",ar:"16:9",emo:[0,11,15,18,21,26,29,32,36],efr:"full",lib:"41.06",raw:0,swatch:true}};
+S.bld=Object.assign({},BDEF,S.bld||{});S.bld.cs=Object.assign({},BDEF.cs,S.bld.cs||{});
+CATS.B={id:"B",mode:"gag",bg:["",S.bld.bghex],accents:[["",""],["",""]]};

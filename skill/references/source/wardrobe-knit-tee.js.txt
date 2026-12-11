@@ -1,0 +1,44 @@
+const WARDS=p=>CATS[p.cat].mode==="gag"?["reference","fallback","signature",...GENW]:["reference","fallback","signature"];
+const KNIT={pat:["a Fair Isle yoke of small geometric bands around the shoulders","Nordic snowflake and star motifs across the chest and sleeves","bold argyle diamonds crossed by thin lines","chunky cable-knit braids","wide horizontal Breton stripes","a large intarsia checkerboard","three bold color-block panels","playful abstract wavy-line intarsia","soft brushed mohair with a gentle fuzzy halo","a small repeating cherry intarsia motif","a small repeating lemon intarsia motif"],
+ bot:["straight dark-wash denim jeans","chinos in {c3}","wide-leg corduroy trousers in {c2}"],shoe:["chunky leather loafers","suede desert boots","retro suede runners"]};
+const OVER={top:["a boxy oversized hoodie{c}","an oversized dropped-shoulder sweatshirt{c}","an oversized long-sleeved blazer{c} over a plain tee","an oversized padded bomber jacket{c} over a plain tee","an oversized workwear chore jacket{c} over a plain tee"],
+ bot:["wide-leg pleated trousers","baggy cargo pants","balloon-fit jeans"],shoe:["chunky platform sneakers","chunky derby shoes","lace-up combat boots"]};
+const DRAPE={fab:["fluid silk-satin","soft washed viscose","fluid crepe","relaxed linen-silk"],
+ plain:["solid {c1}","fine {c2} pinstripes on {c1}","a tiny {c2} micro-dot on {c1}"],
+ check:["a fine tonal Prince of Wales check in {c1} and {c2}","a soft houndstooth in {c1} and {c2}","a muted tartan in two close tones of {c1}","a refined windowpane check of thin {c2} lines on {c1}"],
+ bot:["pleated tailored trousers in {c3}","fluid wide-leg trousers in {c3}","straight tailored trousers in charcoal (#2E2E33)"],shoe:["polished leather loafers","soft leather mules","minimal white leather sneakers"]};
+const TEE={style:["a premium heavyweight crew-neck T-shirt in {c1}","a ringer T-shirt in {c1} with a contrast collar and cuffs in {c2}","a boxy cropped T-shirt in {c1}","a T-shirt in {c1} with a small contrast chest pocket in {c2}"],
+ motif:["completely plain","with a tiny abstract single-line drawing on the chest in {c2}","with a small solid circle printed on the chest in {c2}","with a thin horizontal stripe across the chest in {c2}"],
+ font:["bold clean sans-serif letters","chunky rounded letters","elegant serif letters","retro varsity letters"],
+ bot:["straight light-wash denim jeans","relaxed cargo pants in {c3}","relaxed knee-length shorts in {c3}"],shoe:["canvas low-top sneakers","retro runners","three-stripe athletic sneakers"]};
+const rnd=()=>Math.floor(Math.random()*1e9);
+function prng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SEEDS={};
+const seedOf=(p,cp)=>cp.lock&&cp.seed?cp.seed:(SEEDS[p.id]??=rnd());
+const isFa=s=>/[؀-ۿ]/.test(s);
+const teeTxt=()=>String(S.tee||"").replace(/["“”«»]/g,"").replace(/\s+/g," ").trim().slice(0,24);
+function palFor(p,r){
+  const keys=PAL[S.pal]?[S.pal]:Object.keys(PAL).filter(k=>S.pal==="any"||PAL[k].g===S.pal);
+  const bg=catBg(CATS[p.cat]);let k=keys[Math.floor(r()*keys.length)];
+  for(let i=0;i<6&&bg&&keys.length>1&&dE(PAL[k].c[0][1],bg)<18;i++)k=keys[Math.floor(r()*keys.length)];
+  return PAL[k]}
+function genOutfit(mode,p,cp){
+  const r=prng(seedOf(p,cp)+GENW.indexOf(mode)*7919),pick=a=>a[Math.floor(r()*a.length)],pal=palFor(p,r);
+  const C={c1:`${pal.c[0][0]} (${pal.c[0][1]})`,c2:`${pal.c[1][0]} (${pal.c[1][1]})`,c3:`${pal.c[2][0]} (${pal.c[2][1]})`};
+  const f=s=>s.replace(/\{(c[123])\}/g,(_,k)=>C[k]);
+  if(mode==="knit"){const pats=p.gag?KNIT.pat.slice(0,9):KNIT.pat;
+    return `Outfit: a cozy hand-knitted crew-neck sweater with ${pick(pats)}, mainly ${C.c1} with ${C.c2} and ${C.c3} accents, ${f(pick(KNIT.bot))}, and ${pick(KNIT.shoe)} in ${r()<.5?C.c2:"tan leather"}, in real-looking knitted wool with visible stitches, real fabric and leather; no logos, no text.`}
+  if(mode==="oversize"){const top=pick(OVER.top),bot=pick(OVER.bot),sh=pick(OVER.shoe);
+    const look=r()<.4?`${top.replace("{c}","")}, ${bot} and ${sh}, head to toe in tonal shades of ${C.c1}`:`${top.replace("{c}"," in "+C.c1)}, ${bot} in ${C.c2} and ${sh} in ${C.c3}`;
+    return `Outfit: a fashion-forward oversized look: ${look}, in real-looking soft, heavy fabric; the oversized garments still follow and reveal the exaggerated silhouette and the body underneath; no logos, no text.`}
+  if(mode==="drape"){const pats=S.shirt==="plain"?DRAPE.plain:S.shirt==="check"?DRAPE.check:[...DRAPE.plain,...DRAPE.check];
+    return `Outfit: a ${pick(DRAPE.fab)} camp-collar shirt in ${f(pick(pats))}, top button open and sleeves loosely rolled, the fabric draping softly and following the shape of the body, fully opaque and never sheer; ${f(pick(DRAPE.bot))} and ${pick(DRAPE.shoe)}, in real-looking fabric and leather; no logos, no text.`}
+  if(mode==="closet"){const cl=S.cl||{},C2={top:C.c1,bot:C.c2,shoe:C.c3};
+    const get=k=>{const pool=CL[k],v=cl[k]&&cl[k]!=="any"?pool.find(x=>x[0]===cl[k]):null;const rp=pool.filter(x=>!x[4]||k==="sty");const d=pick(rp);return v||d};
+    const tp=get("top"),bt=get("bot"),sh=get("shoe"),st=get("sty");
+    const col=(x,k)=>x[3].replace("{c}"," in "+C2[k]);
+    return `Outfit: ${st[3]}: ${col(tp,"top")}, ${col(bt,"bot")} and ${col(sh,"shoe")}; ${st[4]}; in real-looking fabric, leather and rubber, the garments following the exaggerated silhouette and the body underneath; no logos, no text.`}
+  const tx=teeTxt();
+  const print=tx?(isFa(tx)?`printed with the exact Persian text "${tx}" in bold Persian script, right to left, letters correctly joined, centered on the chest in ${C.c2}, spelled exactly`:`printed with the exact text "${tx}" in ${pick(TEE.font)}, centered on the chest in ${C.c2}, spelled exactly letter by letter`):f(pick(TEE.motif));
+  return `Outfit: ${f(pick(TEE.style))}, ${print}; ${f(pick(TEE.bot))} and ${pick(TEE.shoe)} in ${r()<.5?C.c3:"white"}, in real-looking soft cotton, denim and rubber; no logos, no ${tx?"other ":""}text.`}
+const teeHasText=cp=>cp.ward==="tee"&&!!teeTxt();

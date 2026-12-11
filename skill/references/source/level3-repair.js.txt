@@ -1,0 +1,43 @@
+const L3=(fa,en,ar)=>S.lang==="fa"?fa:S.lang==="ar"?(ar||en):en;
+const REPR=[["face","شبیه نشد","Doesn't look like me","لا يشبهني"],["eyes","چشم خراب","Broken eyes","عيون مشوّهة"],["body","بدن ناقص یا تمام‌قد نیست","Body cut / not full body","جسم ناقص / ليس كاملاً"],["funny","بامزه نیست","Not funny","غير مضحك"],["frame","پس‌زمینه یا کادر","Background / framing","الخلفية / الإطار"],["mat","جنس یا متریال","Wrong material","الخامة خاطئة"]];
+const REPM=["Gemini","GPT Image","Flux Kontext","Qwen Image Edit","Seedream","Midjourney","other"];
+let RDB=null,REPO={};
+/* reports are copied as text on the hosted site; no shared DB */
+function repSent(id){try{return JSON.parse(localStorage.getItem("cat_rep")||"{}")[id]}catch(e){return null}}
+function repText(p,o){return `Prompt report · ${p.id} · ${o.r.map(k=>REPR.find(r=>r[0]===k)[2]).join(", ")} · model: ${o.m||"unknown"} · app ${APPV}`}
+function repBox(p){const o=REPO[p.id]||{r:[],m:""},sent=repSent(p.id);
+  const h=`<summary>🚩 ${L3("گزارش پرامپت ضعیف","Report a weak prompt","الإبلاغ عن برومبت ضعيف")}${sent?` · <span class="chip" style="color:var(--good)">${L3("فرستاده شد","sent","أُرسل")}</span>`:""}</summary>`;
+  const contact=CREATOR.contact?`<span class="mono" style="user-select:all">${esc(CREATOR.contact)}</span>`:"";
+  const tail=RDB?`<div class="help">${L3("بدون عکس، بدون متن و بدون اطلاعات شخصی؛ فقط شماره‌ی پرامپت، دلیل و مدل ثبت می‌شود.","No photo, no text, no personal data: only the prompt number, reasons and model are stored.","بلا صورة ولا نص ولا بيانات شخصية: يُحفظ رقم البرومبت والسبب والنموذج فقط.")}</div>
+    <button class="btn pri" data-act="rep" data-send="1"${o.r.length?"":" disabled"}>${L3("فرستادن گزارش","Send report","أرسل البلاغ")}</button>`
+   :`<div class="help">${L3("فرستادن مستقیم فقط برای همکارهاست. متن گزارش را کپی کن و برای سازنده بفرست","Direct sending is for contributors only. Copy the report and send it to the creator","الإرسال المباشر للمساهمين فقط. انسخ نص البلاغ وأرسله إلى صاحب التطبيق")}${contact?": "+contact:"."}</div>
+    <button class="btn pri" data-act="rep" data-copyrep="1"${o.r.length?"":" disabled"}>${L3("کپی متن گزارش","Copy report text","انسخ نص البلاغ")}</button>`;
+  return `<details class="vf repbox"${o.open?" open":""}>${h}
+    <div class="help">${L3("چه مشکلی داشت؟ (چند گزینه)","What went wrong? (pick any)","ما المشكلة؟ (اختر ما يناسب)")}</div>
+    <div class="seg wrap">${REPR.map(r=>`<button data-act="rep" data-r="${r[0]}" aria-pressed="${o.r.includes(r[0])}">${esc(L3(r[1],r[2],r[3]))}</button>`).join("")}</div>
+    <div class="help">${L3("با کدام مدل؟","Which model?","بأي نموذج؟")}</div>
+    <div class="seg wrap">${REPM.map(m=>`<button data-act="rep" data-m="${m}" aria-pressed="${o.m===m}">${esc(m==="other"?L3("دیگر","Other","آخر"):m)}</button>`).join("")}</div>
+    ${tail}</details>`}
+function repMark(id){try{const m=JSON.parse(localStorage.getItem("cat_rep")||"{}");m[id]=Date.now();localStorage.setItem("cat_rep",JSON.stringify(m))}catch(e){}}
+async function repAct(p,b){const o=REPO[p.id]=REPO[p.id]||{r:[],m:""};o.open=true;
+  if(b.dataset.r){const i=o.r.indexOf(b.dataset.r);i>=0?o.r.splice(i,1):o.r.push(b.dataset.r)}
+  else if(b.dataset.m){o.m=o.m===b.dataset.m?"":b.dataset.m}
+  else if(b.dataset.copyrep&&o.r.length){copy(repText(p,o));repMark(p.id);delete REPO[p.id]}
+  else if(b.dataset.send&&RDB&&o.r.length){b.disabled=true;
+    try{await RDB.collection("reports").add({id:p.id,cat:p.cat,reasons:o.r.slice(0,6),model:o.m||"unknown",app:APPV,ts:Date.now()});
+      repMark(p.id);delete REPO[p.id];toast(L3("ممنون؛ گزارش ثبت شد","Thanks, report saved","شكراً، تم حفظ البلاغ"))}
+    catch(e){toast(L3("ثبت نشد؛ متن گزارش را کپی کن","Not saved — copy the report text instead","لم يُحفظ؛ انسخ نص البلاغ"));RDB=null;b.disabled=false;renderDrawer();return}}
+  renderDrawer()}
+function setComp(k,v){const p=BYID[S.open];S.comp[p.id]=Object.assign(compOf(p),{[k]:v});save();renderDrawer()}
+function step(d){const r=filtered();let i=r.findIndex(p=>p.id===S.open);if(i<0)i=0;else i=(i+d+r.length)%r.length;if(r[i])openP(r[i].id)}
+const SMAX=4;
+function pick4(cat){const a=P.filter(p=>p.cat===cat).map(p=>p.id);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,SMAX)}
+function toggle(arr,id){const i=S[arr].indexOf(id);if(i>=0)S[arr].splice(i,1);else{if(arr==="sheet"&&S.sheet.length>=SMAX){toast(t("max10"));return}S[arr].push(id)}save();toast(i>=0?t("removed"):t("added"))}
+
+/* ---------- test lab ---------- */
+function makeBatch(n,untested){
+  let pool=P.filter(p=>!untested||!isScored(p.id));const pick=[],cc=new Set(),ff=new Set(),ll=new Set(),ee=new Set(),fam=new Map();
+  while(pick.length<n&&pool.length){let best=null,bs=-1;
+    for(const p of pool){let s=p.risk/40;if(!cc.has(p.cat))s+=4;for(const f of p.flags)if(!ff.has(f))s+=2.2;if(!ll.has(p.L))s+=1;if(!ee.has(p.E))s+=1;s-=(fam.get(p.fam)||0)*.08;if(s>bs){bs=s;best=p}}
+    pick.push(best.id);cc.add(best.cat);best.flags.forEach(f=>ff.add(f));ll.add(best.L);ee.add(best.E);fam.set(best.fam,(fam.get(best.fam)||0)+1);pool=pool.filter(p=>p!==best)}
+  return pick}

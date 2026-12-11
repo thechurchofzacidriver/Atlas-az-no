@@ -1,0 +1,17 @@
+const LOCKS=[
+ ["hijab","Keep the reference headwear or hijab exactly as it is, the same shape, folds and color, with no hair generated or shown underneath.","visible hair under headwear, removed headwear"],
+ ["glasses","Keep the reference glasses exactly: the same frame shape, thickness, color and lens tint, worn in the same place.","missing glasses, different glasses"],
+ ["bald","Keep the reference bald or shaved head exactly; add no hair.","added hair"],
+ ["shaven","Keep the face clean-shaven exactly as in the reference; add no beard, mustache or stubble.","beard, mustache, stubble"],
+ ["fem","Keep the reference's feminine features; add no facial hair and no heavier masculine jaw.","beard, mustache, masculine jaw"],
+ ["child","The reference is a child: keep childlike proportions and soft features, with no wrinkles, no adult muscle definition and no facial hair, and keep the humor gentle.","wrinkles, aged face, adult muscles, facial hair"],
+ ["marks","Keep every visible mole, scar, freckle pattern, dimple and tooth gap in its exact place.","removed moles, removed scars, perfect teeth"]];
+const LOCKK=LOCKS.map(x=>x[0]);
+function lockTxt(){const L=(S.locks||[]);return LOCKS.filter(x=>L.includes(x[0])).map(x=>x[1]).join(" ")}
+function lockNeg(){const L=(S.locks||[]);return LOCKS.filter(x=>L.includes(x[0])).map(x=>x[2]).join(", ")}
+function withLocks(b){const x=lockTxt();if(!x)return b;const m=b.match(/[^.]*(?:recognizable identity|identity, pose|likeness)[^.]*\./);return m?b.replace(m[0],m[0]+" "+x):x+" "+b}
+function lockRow(){const L=S.locks||[];return `<div class="crow"><span class="lbl" title="${esc(t("lockH"))}">${t("idlock")}</span><div class="palrow">${LOCKK.map(k=>`<button class="opt" data-ilock="${k}" aria-pressed="${L.includes(k)}">${t("lk_"+k)}</button>`).join("")}</div></div>`}
+/* FNV-1a 32-bit: a short fingerprint of the exact text that was copied */
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(16).padStart(8,"0")};
+/* Persian/Arabic search normalisation: Arabic yeh/kaf, teh marbuta, ZWNJ, diacritics, Persian and Arabic digits */
+const norm=s=>String(s||"").toLowerCase().replace(/[يى]/g,"ی").replace(/ك/g,"ک").replace(/ة/g,"ه").replace(/[أإآ]/g,"ا").replace(/ؤ/g,"و").replace(/[\u200c\u200f\u200e]/g," ").replace(/[\u064b-\u065f\u0670]/g,"").replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\s+/g," ");

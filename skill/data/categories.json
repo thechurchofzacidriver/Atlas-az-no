@@ -1,0 +1,2020 @@
+{
+ "families": [
+  {
+   "id": "shape",
+   "en": "Shape & Proportion",
+   "fa": "شکل و تناسب",
+   "cats": [
+    1,
+    2,
+    3,
+    12,
+    17,
+    20,
+    43,
+    44
+   ],
+   "ar": "الشكل والتناسب"
+  },
+  {
+   "id": "emotion",
+   "en": "Emotions & Reactions",
+   "fa": "احساس و واکنش",
+   "cats": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "ar": "المشاعر وردود الفعل"
+  },
+  {
+   "id": "body",
+   "en": "Body States & Poses",
+   "fa": "حالت بدن و ژست",
+   "cats": [
+    13,
+    18,
+    19,
+    21,
+    22
+   ],
+   "ar": "حالات الجسم والوضعيات"
+  },
+  {
+   "id": "type",
+   "en": "Types & Action",
+   "fa": "تیپ و اکشن",
+   "cats": [
+    14,
+    15,
+    16,
+    41,
+    46,
+    47,
+    48,
+    49
+   ],
+   "ar": "الأنماط والحركة"
+  },
+  {
+   "id": "trouble",
+   "en": "Trouble & Slapstick",
+   "fa": "دردسر و اسلپ‌استیک",
+   "cats": [
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34
+   ],
+   "ar": "المتاعب والكوميديا الجسدية"
+  },
+  {
+   "id": "material",
+   "en": "Materials & Crafts",
+   "fa": "جنس و متریال",
+   "cats": [
+    23,
+    24,
+    27,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    45,
+    50
+   ],
+   "ar": "الخامات والحِرف"
+  },
+  {
+   "id": "world",
+   "en": "Photo Worlds",
+   "fa": "صحنه و دنیای عکس",
+   "cats": [
+    25,
+    42
+   ],
+   "ar": "عوالم الصورة"
+  },
+  {
+   "id": "collect",
+   "en": "Collectible & Fashion",
+   "fa": "کالکتیبل و فشن",
+   "cats": [
+    4,
+    26
+   ],
+   "ar": "المجسّمات والأزياء"
+  }
+ ],
+ "categories": [
+  {
+   "id": 1,
+   "slug": "head_shapes",
+   "en": "Signature Head Shapes",
+   "fa": "سرهای امضادار",
+   "desc": "Your own head shape, exaggerated many times over",
+   "desc_fa": "شکل سر خودت، چند برابر اغراق‌شده",
+   "bg": [
+    "Pistachio Cream",
+    "#D6E8B4",
+    "a soft pale pistachio cream"
+   ],
+   "accents": [
+    [
+     "Plum Pop",
+     "#8E3B6E"
+    ],
+    [
+     "Tangerine",
+     "#F28C28"
+    ]
+   ],
+   "charter": {
+    "engine": "one bold geometric head shape carries the joke and visualises a comic idiom or type; the real face is mapped onto it",
+    "must": "the reference face, hairline and hairstyle stay readable on the new head shape; the head is described only in geometric and anatomical words (H1)",
+    "forbid": "object nouns or 'like a …' similes for the head (anvil, mushroom, peanut, bulb, chimney…), gag objects as the main joke, generic round heads, two head shapes in one prompt"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.22435897435897437,
+   "light": 0.807843137254902,
+   "dskin": 24.5,
+   "dhair": 75.1,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "رؤوس مميّزة",
+   "desc_ar": "شكل رأسك نفسه، مضخّماً أضعافاً"
+  },
+  {
+   "id": 2,
+   "slug": "proportion_silhouette",
+   "en": "Wild Proportions",
+   "fa": "تناسب‌های عجیب",
+   "desc": "A stretched or squashed body with an extreme silhouette",
+   "desc_fa": "بدن کش‌آمده یا فشرده با سیلوئت افراطی",
+   "bg": [
+    "Periwinkle Haze",
+    "#A9B7EC",
+    "a soft cool periwinkle"
+   ],
+   "accents": [
+    [
+     "Marigold",
+     "#F2A900"
+    ],
+    [
+     "Coral Red",
+     "#E8505B"
+    ]
+   ],
+   "charter": {
+    "engine": "one extreme whole-body geometry per prompt, readable as a black silhouette at thumbnail size",
+    "must": "the body shape is the joke; the face stays specific and recognizable; the body is described only in geometric and anatomical words (H1)",
+    "forbid": "object nouns or 'like a …' similes for the body shape (wardrobe, bell, lollipop, dice, lightbulb…), head-shape jokes (01), single facial-feature jokes (03/12), triangle bodies (20), repeated body geometry"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.6318407960199005,
+   "light": 0.7941176470588236,
+   "dskin": 43.8,
+   "dhair": 67.7,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "تناسبات جامحة",
+   "desc_ar": "جسم ممطوط أو مضغوط بهيئة متطرفة"
+  },
+  {
+   "id": 3,
+   "slug": "face_mutations",
+   "en": "Face Mutations",
+   "fa": "چهره‌ی جهش‌یافته",
+   "desc": "Facial features moved and enlarged, still clearly you",
+   "desc_fa": "اجزای صورت جابه‌جا و بزرگ‌شده، ولی خودت",
+   "bg": [
+    "Golden Amber",
+    "#E79E4F",
+    "a warm golden amber"
+   ],
+   "accents": [
+    [
+     "Deep Indigo",
+     "#2E3A87"
+    ],
+    [
+     "Lagoon Teal",
+     "#1C8C8C"
+    ]
+   ],
+   "charter": {
+    "engine": "the facial layout is rearranged (positions, spacing, alignment) while every feature keeps its own reference shape and color",
+    "must": "eyes, nose, mouth, brows and hairline stay the reference's own, only moved or re-spaced",
+    "forbid": "scaling a single feature up (that is 12), extra or missing features, covering the face"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.08662280701754387,
+   "light": 0.607843137254902,
+   "dskin": 22.3,
+   "dhair": 68.0,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "وجوه متحوّلة",
+   "desc_ar": "ملامح تحرّكت وكبرت، وما زلت أنت"
+  },
+  {
+   "id": 4,
+   "slug": "cute_collectibles",
+   "en": "Cute Collectibles",
+   "fa": "کالکتیبل بامزه",
+   "desc": "The adorable version, with very little roast",
+   "desc_fa": "نسخه‌ی گوگولی، بی‌رحمی کم",
+   "bg": [
+    "Bright Coral",
+    "#EE8572",
+    "a cheerful bright coral"
+   ],
+   "accents": [
+    [
+     "Mint Leaf",
+     "#3FB68B"
+    ],
+    [
+     "Soft Lilac",
+     "#B79CED"
+    ]
+   ],
+   "charter": {
+    "engine": "an adorable soft-toy body shape plus one tiny sweet moment; the shelf-figure you would buy",
+    "must": "cute first: soft plush materials, warm acting, recognizable face",
+    "forbid": "savage (L3) exaggeration, sculpted ping-pong eyes, gross-out or slapstick pain"
+   },
+   "mode": "gag",
+   "fam": "collect",
+   "hue": 0.025537634408602145,
+   "light": 0.6901960784313725,
+   "dskin": 20.5,
+   "dhair": 60.4,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "مجسّمات لطيفة",
+   "desc_ar": "النسخة الظريفة، بسخرية خفيفة جداً"
+  },
+  {
+   "id": 5,
+   "slug": "suspicion_deception",
+   "en": "Suspicious & Sneaky",
+   "fa": "مشکوک و آب‌زیرکاه",
+   "desc": "Caught in the act, getting ahead of the blame",
+   "desc_fa": "لحظه‌ی دستِ پیش گرفتن",
+   "bg": [
+    "Deep Plum",
+    "#774360",
+    "a rich deep plum"
+   ],
+   "accents": [
+    [
+     "Mustard",
+     "#E3B23C"
+    ],
+    [
+     "Pale Mint",
+     "#9FE2BF"
+    ]
+   ],
+   "charter": {
+    "engine": "a little con or a little doubt: someone lying, hiding, sneaking or not buying it",
+    "must": "the deception must read from body language alone; the viewer is in on the joke",
+    "forbid": "real crime, weapons, threatening poses"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.907051282051282,
+   "light": 0.3647058823529412,
+   "dskin": 30.7,
+   "dhair": 31.4,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "مريب ومتسلّل",
+   "desc_ar": "مضبوط بالجرم، يسبق اللوم"
+  },
+  {
+   "id": 6,
+   "slug": "awkwardness_social",
+   "en": "Awkward Moments",
+   "fa": "لحظه‌های معذب",
+   "desc": "Social embarrassment at its peak",
+   "desc_fa": "ضایع‌شدن اجتماعی در اوج",
+   "bg": [
+    "Dusty Mauve",
+    "#957777",
+    "a muted dusty mauve"
+   ],
+   "accents": [
+    [
+     "Butter Cream",
+     "#F3E3A1"
+    ],
+    [
+     "Teal Blue",
+     "#2F7F8F"
+    ]
+   ],
+   "charter": {
+    "engine": "a universally relatable social cringe moment, readable without the other person in frame",
+    "must": "the awkward situation reads from the single character's body and face",
+    "forbid": "a second human, cruelty toward others, real phones or screens with text"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.0,
+   "light": 0.5254901960784314,
+   "dskin": 25.4,
+   "dhair": 34.9,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "لحظات محرجة",
+   "desc_ar": "الإحراج الاجتماعي في ذروته"
+  },
+  {
+   "id": 7,
+   "slug": "anger_irritation",
+   "en": "Angry & Annoyed",
+   "fa": "عصبانی و کلافه",
+   "desc": "The build-up right before the explosion",
+   "desc_fa": "انفجار قبل از ترکیدن",
+   "bg": [
+    "True Red",
+    "#CD1818",
+    "a bold true red"
+   ],
+   "accents": [
+    [
+     "Lemon Zest",
+     "#FFE45C"
+    ],
+    [
+     "Ink Navy",
+     "#1B2A4A"
+    ]
+   ],
+   "charter": {
+    "engine": "small everyday fury blown up to cartoon size, always with a petty trigger",
+    "must": "anger stays comic and toothless; the trigger or the attitude is specific",
+    "forbid": "violence toward others, weapons, real threats"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.0,
+   "light": 0.44901960784313727,
+   "dskin": 50.9,
+   "dhair": 75.3,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "غاضب ومنزعج",
+   "desc_ar": "الشحن قبل الانفجار مباشرة"
+  },
+  {
+   "id": 8,
+   "slug": "joy_pride_confidence",
+   "en": "Proud & Smug",
+   "fa": "مغرور و از خودراضی",
+   "desc": "Confidence well past the healthy dose",
+   "desc_fa": "اعتمادبه‌نفس اضافه",
+   "bg": [
+    "Vivid Coral-Red",
+    "#EE4540",
+    "a vivid warm coral-red"
+   ],
+   "accents": [
+    [
+     "Sky Cyan",
+     "#5CC8F2"
+    ],
+    [
+     "Sunflower",
+     "#FFD23F"
+    ]
+   ],
+   "charter": {
+    "engine": "happiness or pride pushed slightly past the point of dignity",
+    "must": "the joy has a cause or a flaw that makes it funny",
+    "forbid": "plain smiling portraits, mirrors, glasses or capes not in the reference"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.004789272030651326,
+   "light": 0.592156862745098,
+   "dskin": 46.4,
+   "dhair": 75.0,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "فخور ومغرور",
+   "desc_ar": "ثقة تجاوزت الجرعة الصحية"
+  },
+  {
+   "id": 9,
+   "slug": "fear_shock",
+   "en": "Fear & Shock",
+   "fa": "ترس و شوک",
+   "desc": "One second before the scream",
+   "desc_fa": "یک ثانیه قبل از جیغ",
+   "bg": [
+    "Deep Crimson",
+    "#C72C41",
+    "a deep dramatic crimson"
+   ],
+   "accents": [
+    [
+     "Ice Blue",
+     "#A8E6F0"
+    ],
+    [
+     "Pale Gold",
+     "#F2D16B"
+    ]
+   ],
+   "charter": {
+    "engine": "the split second of a startle or shock, with a harmless, visible or obvious trigger",
+    "must": "a funny reaction to a small cause; body reaction is the hero",
+    "forbid": "phobia set-pieces (34), impacts and hits (33), gore, real danger"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.9774193548387097,
+   "light": 0.4764705882352941,
+   "dskin": 42.0,
+   "dhair": 62.5,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "خوف وصدمة",
+   "desc_ar": "قبل الصرخة بثانية"
+  },
+  {
+   "id": 10,
+   "slug": "body_reactions_sensations",
+   "en": "Body Sensations",
+   "fa": "واکنش‌های بدن",
+   "desc": "Sneezes, itches, cold and burning",
+   "desc_fa": "عطسه، خارش، سرما، سوزش",
+   "bg": [
+    "Clay Terracotta",
+    "#A05344",
+    "an earthy clay terracotta"
+   ],
+   "accents": [
+    [
+     "Seafoam",
+     "#8FD8C8"
+    ],
+    [
+     "Cream Yellow",
+     "#F7E7A6"
+    ]
+   ],
+   "charter": {
+    "engine": "an involuntary bodily sensation taking over the whole silhouette",
+    "must": "the sensation is universal and instantly recognizable; the body obeys it comically",
+    "forbid": "illness, injury, bodily fluids beyond a cartoon tear, changing skin tone"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.02717391304347827,
+   "light": 0.44705882352941173,
+   "dskin": 12.7,
+   "dhair": 37.6,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أحاسيس الجسد",
+   "desc_ar": "عطس وحكّة وبرد وحرقة"
+  },
+  {
+   "id": 11,
+   "slug": "affection_pleading",
+   "en": "Pleading & Affection",
+   "fa": "التماس و محبت",
+   "desc": "Charm and begging, exaggerated",
+   "desc_fa": "دلبری و خواهش اغراق‌شده",
+   "bg": [
+    "Blush Lilac",
+    "#E4C9F2",
+    "a soft blush lilac"
+   ],
+   "accents": [
+    [
+     "Berry Red",
+     "#C2185B"
+    ],
+    [
+     "Leaf Green",
+     "#3E9E5A"
+    ]
+   ],
+   "charter": {
+    "engine": "love, longing or begging taken to an embarrassingly sincere extreme",
+    "must": "warmth first; the over-the-top sincerity is the joke",
+    "forbid": "a second human, romance with real people, readable love notes"
+   },
+   "mode": "gag",
+   "fam": "emotion",
+   "hue": 0.7764227642276423,
+   "light": 0.8686274509803922,
+   "dskin": 32.1,
+   "dhair": 71.4,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "توسّل ومودّة",
+   "desc_ar": "سحر وتوسّل، بمبالغة"
+  },
+  {
+   "id": 12,
+   "slug": "single_feature_exaggeration",
+   "en": "One Feature, Huge",
+   "fa": "یک ویژگی، غول‌آسا",
+   "desc": "Only one signature feature grows",
+   "desc_fa": "فقط یک جزء شاخص بزرگ می‌شود",
+   "bg": [
+    "Light Apricot",
+    "#FFA559",
+    "a warm light apricot"
+   ],
+   "accents": [
+    [
+     "Royal Blue",
+     "#3355CC"
+    ],
+    [
+     "Mint Splash",
+     "#7FE0C2"
+    ]
+   ],
+   "charter": {
+    "engine": "exactly one of the person's own features scaled to absurd size, and the joke is what that feature makes them do",
+    "must": "the enlarged feature keeps the reference shape and color; the rest of the face stays true; the body is a distinct but secondary silhouette",
+    "forbid": "rearranging features (03), enlarging two features, flat or clay-painted eyes"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.07630522088353414,
+   "light": 0.6745098039215687,
+   "dskin": 26.5,
+   "dhair": 73.7,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "ملمح واحد عملاق",
+   "desc_ar": "ملمح مميّز واحد فقط يكبر"
+  },
+  {
+   "id": 13,
+   "slug": "body_puns",
+   "en": "Body Puns",
+   "fa": "جناس‌های بدنی",
+   "desc": "Idioms and sayings taken literally",
+   "desc_fa": "ضرب‌المثل و اصطلاح، تحت‌اللفظی",
+   "bg": [
+    "Burnt Orange-Red",
+    "#CC561E",
+    "a burnt orange-red"
+   ],
+   "accents": [
+    [
+     "Deep Teal",
+     "#1F8A8A"
+    ],
+    [
+     "Cream",
+     "#FFF1D0"
+    ]
+   ],
+   "charter": {
+    "engine": "a figure of speech or gym cliché turned literally into the body",
+    "must": "the pun reads instantly from the silhouette; one pun per prompt",
+    "forbid": "changing skin color (e.g. green with envy), text labels explaining the pun"
+   },
+   "mode": "gag",
+   "fam": "body",
+   "hue": 0.05363984674329501,
+   "light": 0.45882352941176474,
+   "dskin": 34.1,
+   "dhair": 65.9,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "تلاعب جسدي بالألفاظ",
+   "desc_ar": "أمثال وتعابير بمعناها الحرفي"
+  },
+  {
+   "id": 14,
+   "slug": "photo_pose_parody",
+   "en": "Photo-Pose Parody",
+   "fa": "ادای عکس گرفتن",
+   "desc": "Cliché photo poses, mocked",
+   "desc_fa": "ژست‌های کلیشه‌ای عکس، مسخره‌شده",
+   "bg": [
+    "Vivid Orange",
+    "#FF6000",
+    "a punchy vivid orange"
+   ],
+   "accents": [
+    [
+     "Cobalt",
+     "#1F4FBF"
+    ],
+    [
+     "Lilac Mist",
+     "#C9A7F5"
+    ]
+   ],
+   "charter": {
+    "engine": "a recognizable photo-pose cliché performed with total commitment and one tell that it isn't working",
+    "must": "the pose is instantly recognizable; no camera, phone or mirror needs to be shown",
+    "forbid": "phones, mirrors, brand logos, other people in the photo"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.06274509803921569,
+   "light": 0.5,
+   "dskin": 56.3,
+   "dhair": 90.5,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "محاكاة وضعيات التصوير",
+   "desc_ar": "وضعيات الصور المكرّرة، بسخرية"
+  },
+  {
+   "id": 15,
+   "slug": "motion_action",
+   "en": "Motion & Action",
+   "fa": "حرکت و اکشن",
+   "desc": "The instant before the jump, sprint or throw",
+   "desc_fa": "لحظه‌ی قبل از پرش، دویدن، پرتاب",
+   "bg": [
+    "Warm Brick",
+    "#C84B31",
+    "a warm brick red"
+   ],
+   "accents": [
+    [
+     "Aqua",
+     "#4CC9C0"
+    ],
+    [
+     "Butter",
+     "#F9E07F"
+    ]
+   ],
+   "charter": {
+    "engine": "a body caught in a strong action pose with clear momentum, perfect as a video start frame",
+    "must": "direction of motion reads from the pose alone; no motion lines or blur",
+    "forbid": "falling (31), impacts and hits (33), speed lines, multiple poses in one image"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.028697571743929357,
+   "light": 0.48823529411764705,
+   "dskin": 31.6,
+   "dhair": 60.5,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "حركة وأكشن",
+   "desc_ar": "اللحظة قبل القفزة أو الركض أو الرمي"
+  },
+  {
+   "id": 16,
+   "slug": "personality_archetypes",
+   "en": "Personality Types",
+   "fa": "تیپ‌های شخصیتی",
+   "desc": "People everybody knows",
+   "desc_fa": "آدم‌هایی که همه می‌شناسیم",
+   "bg": [
+    "Amber Orange",
+    "#EF8D32",
+    "a glowing amber orange"
+   ],
+   "accents": [
+    [
+     "Navy Ink",
+     "#23315E"
+    ],
+    [
+     "Mint Cream",
+     "#A8E6CF"
+    ]
+   ],
+   "charter": {
+    "engine": "a recognizable personality type you would tag a friend in, expressed by body shape plus one habit",
+    "must": "the archetype is affectionate and taggable; one habit or object defines it",
+    "forbid": "mocking real groups, professions as uniforms not in the reference, politics"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.08024691358024692,
+   "light": 0.5666666666666667,
+   "dskin": 33.4,
+   "dhair": 75.1,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أنماط الشخصيات",
+   "desc_ar": "أشخاص يعرفهم الجميع"
+  },
+  {
+   "id": 17,
+   "slug": "editorial_newyorker",
+   "en": "Editorial Proportions",
+   "fa": "تناسب ادیتوریال",
+   "desc": "Subtle magazine caricature, dry and understated",
+   "desc_fa": "کاریکاتور ظریف مجله‌ای، کم‌حرف",
+   "bg": [
+    "Editorial Slate",
+    "#5D7389",
+    "a muted editorial slate blue"
+   ],
+   "accents": [
+    [
+     "Paper Cream",
+     "#F2E8D5"
+    ],
+    [
+     "Brick",
+     "#B5523B"
+    ]
+   ],
+   "charter": {
+    "engine": "restrained, elegant editorial-cartoon proportions with dry wit; the joke is understated",
+    "must": "subtle but unmistakable distortion, deadpan acting, refined materials; shoes may stay understated",
+    "forbid": "slapstick, screaming, sculpted ping-pong eyes, loud colors"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.5833333333333334,
+   "light": 0.4509803921568627,
+   "dskin": 43.0,
+   "dhair": 38.6,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "تناسبات تحريرية",
+   "desc_ar": "كاريكاتير مجلات خفيف وجاف"
+  },
+  {
+   "id": 18,
+   "slug": "physical_states_base",
+   "en": "Physical States",
+   "fa": "حالت‌های جسمی",
+   "desc": "Exhaustion, dizziness, heat, caffeine and toothache",
+   "desc_fa": "خستگی، سرگیجه، گرما، کافئین و دندان‌درد",
+   "bg": [
+    "Dark Brick Red",
+    "#AA2B1D",
+    "a deep dark brick red"
+   ],
+   "accents": [
+    [
+     "Pale Aqua",
+     "#9EE0E0"
+    ],
+    [
+     "Straw",
+     "#EBD58F"
+    ]
+   ],
+   "charter": {
+    "engine": "a physical state (tired, dizzy, overheated, wired) that reshapes the whole body",
+    "must": "the state is universal and harmless; the silhouette sells it",
+    "forbid": "alcohol or drugs, illness or injury beyond a cartoon toothache, gross-out"
+   },
+   "mode": "gag",
+   "fam": "body",
+   "hue": 0.01654846335697398,
+   "light": 0.39019607843137255,
+   "dskin": 34.8,
+   "dhair": 56.7,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "حالات جسدية",
+   "desc_ar": "إرهاق ودوار وحرّ وكافيين وألم أسنان"
+  },
+  {
+   "id": 19,
+   "slug": "physical_states_hybrid",
+   "en": "Mixed Body States",
+   "fa": "حالت‌های ترکیبی",
+   "desc": "Two physical states at the same time",
+   "desc_fa": "دو حالت بدنی هم‌زمان",
+   "bg": [
+    "Deep Wine",
+    "#801336",
+    "a rich deep wine"
+   ],
+   "accents": [
+    [
+     "Peach Glow",
+     "#FFC48C"
+    ],
+    [
+     "Mint",
+     "#8CE3C7"
+    ]
+   ],
+   "charter": {
+    "engine": "two contradictory states fighting inside one body at the same time",
+    "must": "both states read clearly: one in the face, one in the body (or one per side)",
+    "forbid": "single plain states (that is 18), alcohol, illness"
+   },
+   "mode": "gag",
+   "fam": "body",
+   "hue": 0.9464831804281345,
+   "light": 0.28823529411764703,
+   "dskin": 32.8,
+   "dhair": 41.1,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "حالات جسدية مختلطة",
+   "desc_ar": "حالتان جسديتان في وقت واحد"
+  },
+  {
+   "id": 20,
+   "slug": "triangle_geometric_bodies",
+   "en": "Triangle Bodies",
+   "fa": "بدن‌های مثلثی",
+   "desc": "Sharp geometric silhouettes",
+   "desc_fa": "سیلوئت هندسی تیز",
+   "bg": [
+    "Rust Orange",
+    "#B8621B",
+    "a warm rust orange"
+   ],
+   "accents": [
+    [
+     "Teal Night",
+     "#1E5B6B"
+    ],
+    [
+     "Cream",
+     "#F6E7C8"
+    ]
+   ],
+   "charter": {
+    "engine": "the whole body built from one clear triangle geometry, a different triangle idea each time",
+    "must": "crisp triangular silhouette with soft handmade surfaces; recognizable face at the apex or center; the body is described only in geometric words (H1)",
+    "forbid": "object nouns or 'like a …' similes for the body shape (pine tree, traffic marker, rice ball…), two prompts with the same triangle orientation and proportion, melting or sagging collapse"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.07537154989384291,
+   "light": 0.4137254901960784,
+   "dskin": 25.0,
+   "dhair": 58.0,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أجسام مثلّثة",
+   "desc_ar": "هيئات هندسية حادّة"
+  },
+  {
+   "id": 21,
+   "slug": "pose_studies_set_a",
+   "en": "Pose Studies A",
+   "fa": "مطالعه‌ی ژست — الف",
+   "desc": "Pure weight and gesture, no objects",
+   "desc_fa": "وزن و ژست خالص، بدون شیء",
+   "bg": [
+    "Dusty Rose",
+    "#B25068",
+    "a soft dusty rose"
+   ],
+   "accents": [
+    [
+     "Sage",
+     "#A6C9A0"
+    ],
+    [
+     "Ivory",
+     "#F7F0DE"
+    ]
+   ],
+   "charter": {
+    "engine": "pure pose-and-expression studies: one clear weight distribution and gesture per prompt, built as video keyframes",
+    "must": "no props; the pose alone tells the story; every prompt a different weight distribution",
+    "forbid": "gag objects, repeated body shapes, gasps (09) and falls (31)"
+   },
+   "mode": "gag",
+   "fam": "body",
+   "hue": 0.9591836734693877,
+   "light": 0.5058823529411764,
+   "dskin": 32.0,
+   "dhair": 46.0,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "دراسات وضعية أ",
+   "desc_ar": "وزن وإيماءة خالصة، بلا أشياء"
+  },
+  {
+   "id": 22,
+   "slug": "pose_studies_set_b",
+   "en": "Pose Studies B",
+   "fa": "مطالعه‌ی ژست — ب",
+   "desc": "Everyday body language, exaggerated, no objects",
+   "desc_fa": "زبان بدن روزمره، اغراق‌شده و بدون شیء",
+   "bg": [
+    "Pastel Lilac",
+    "#D4ADFC",
+    "a dreamy pastel lilac"
+   ],
+   "accents": [
+    [
+     "Tangerine",
+     "#FF8C42"
+    ],
+    [
+     "Forest",
+     "#2E6B4F"
+    ]
+   ],
+   "charter": {
+    "engine": "pure pose-and-expression studies (set B): everyday body language pushed to caricature",
+    "must": "no props; one readable gesture per prompt; distinct from set A",
+    "forbid": "gag objects, poses already in set A, falls and gasps"
+   },
+   "mode": "gag",
+   "fam": "body",
+   "hue": 0.7489451476793249,
+   "light": 0.8333333333333334,
+   "dskin": 53.4,
+   "dhair": 75.9,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "دراسات وضعية ب",
+   "desc_ar": "لغة الجسد اليومية بمبالغة، بلا أشياء"
+  },
+  {
+   "id": 23,
+   "slug": "felt_pastel_characters",
+   "en": "Felt & Pastel Clay Characters",
+   "fa": "کاراکتر نمد و خمیر پاستلی",
+   "desc": "Stitched felt or soft pastel clay, one character",
+   "desc_fa": "نمد دوخته یا خمیر پاستلی، یک کاراکتر",
+   "bg": [
+    "Orchid Nebula",
+    "#9B5FA8",
+    "a deep dusky orchid violet like a nebula"
+   ],
+   "accents": [
+    [
+     "Dusty Pink",
+     "#E8A5B5"
+    ],
+    [
+     "Sage",
+     "#9DB89A"
+    ]
+   ],
+   "charter": {
+    "engine": "the felt or pastel-clay technique itself is the transformation: five felt techniques (01–05) and five pastel-clay techniques (06–10), one character per prompt on a solid Orchid Nebula background",
+    "must": "one technique per prompt; a distinct silhouette and attitude for every character; eyes stay glossy and alive",
+    "forbid": "felt, stitched or clay-painted eyes, button eyes, hard dramatic shadows (bad for video), gag objects, cracks that read as damage or injury"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.8036529680365296,
+   "light": 0.5156862745098039,
+   "dskin": 58.1,
+   "dhair": 58.3,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "شخصيات لباد وصلصال باستيل",
+   "desc_ar": "لباد مخيط أو صلصال باستيل ناعم، شخصية واحدة"
+  },
+  {
+   "id": 24,
+   "slug": "claymation_foam_characters",
+   "en": "Claymation & Foam Characters",
+   "fa": "کاراکتر کلی‌انیمیشن و فوم",
+   "desc": "Stop-motion clay or fine velvety foam",
+   "desc_fa": "خمیر استاپ‌موشن یا فوم مخملی ظریف",
+   "bg": [
+    "Seafoam",
+    "#81F0D0",
+    "a fresh luminous seafoam aqua"
+   ],
+   "accents": [
+    [
+     "Canary",
+     "#FFD93B"
+    ],
+    [
+     "Apricot Cream",
+     "#F5C9A0"
+    ]
+   ],
+   "charter": {
+    "engine": "one character per prompt on a solid Seafoam background: 01–05 a small premium pastel-clay claymation character in a bold palette, 06–10 five soft-foam techniques (fine open-cell pores, a matte velvety surface, soft rounded edges)",
+    "must": "identity clause in every prompt; glossy living eyes; a distinct silhouette and attitude per character; the foam guard in every foam material line",
+    "forbid": "display bases or pedestals, shiny plastic, EVA craft sheets, large sponge holes, painted or foam eyes, gag objects, hard dramatic shadows, crumbling that reads as damage or injury"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.4519519519519519,
+   "light": 0.7235294117647059,
+   "dskin": 47.7,
+   "dhair": 82.8,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "شخصيات صلصال وإسفنج",
+   "desc_ar": "صلصال ستوب موشن أو إسفنج مخملي ناعم"
+  },
+  {
+   "id": 25,
+   "slug": "photo_world_felt_clay",
+   "en": "Photo World: Felt & Clay",
+   "fa": "دنیای عکس: نمد و خمیر",
+   "desc": "Your whole photo rebuilt in felt or pastel clay",
+   "desc_fa": "کل عکست، دوباره ساخته از نمد یا خمیر",
+   "bg": [
+    "Reference Scene",
+    "",
+    "the reference photo's own scene"
+   ],
+   "accents": [
+    [
+     "Dusty Pink",
+     "#E8A5B5"
+    ],
+    [
+     "Powder Blue",
+     "#A7C7E7"
+    ]
+   ],
+   "charter": {
+    "engine": "the whole reference photo rebuilt as a handmade diorama: 01–05 in five felt techniques, 06–10 in five pastel-clay techniques; camera angle, composition and object layout kept",
+    "must": "the identity of every person; the main person head to toe and the clear hero; one technique per prompt; glossy living eyes",
+    "forbid": "moving, adding or removing elements of the reference, felt, stitched or clay-painted eyes, hard dramatic shadows, cracks that read as damage or injury"
+   },
+   "mode": "style",
+   "fam": "world",
+   "hue": null,
+   "light": null,
+   "dskin": null,
+   "dhair": null,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "عالم الصورة: لباد وصلصال",
+   "desc_ar": "صورتك كلها مبنية من اللباد أو الصلصال"
+  },
+  {
+   "id": 26,
+   "slug": "vinyl_fashion_busts",
+   "en": "High-Fashion Vinyl",
+   "fa": "وینیل فشن",
+   "desc": "A full-body character with fashion styling",
+   "desc_fa": "کاراکتر تمام‌قد با استایل مد",
+   "bg": [
+    "Gallery Blue-Gray",
+    "#B9C3D0",
+    "a cool gallery blue-gray"
+   ],
+   "accents": [
+    [
+     "Hot Coral",
+     "#FF6B6B"
+    ],
+    [
+     "Soft Gold",
+     "#E8C35A"
+    ]
+   ],
+   "charter": {
+    "engine": "high-fashion vinyl-toy figures: one of the person's own features pushed into a fashion caricature on a runway- or editorial-posed full body",
+    "must": "full body head to toe, flawless vinyl surfaces, glossy living eyes, one exaggerated real feature, a fashion pose with a moment just before its peak",
+    "forbid": "bust or cropped framing, inventing features the person does not have, replacing the reference outfit, pores or noise, display bases or pedestals"
+   },
+   "mode": "style",
+   "fam": "collect",
+   "hue": 0.5942028985507247,
+   "light": 0.7705882352941176,
+   "dskin": 25.1,
+   "dhair": 62.5,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "فينيل الأزياء الراقية",
+   "desc_ar": "شخصية كاملة بإطلالة أزياء"
+  },
+  {
+   "id": 27,
+   "slug": "voxel_craft_hybrids",
+   "en": "Voxel Hybrids",
+   "fa": "ترکیب واکسلی",
+   "desc": "Half clay, half pixel cubes",
+   "desc_fa": "نیمی خمیر، نیمی مکعب‌های پیکسلی",
+   "bg": [
+    "Icy Teal",
+    "#7ECFD1",
+    "a bright frosty aqua"
+   ],
+   "accents": [
+    [
+     "Plum",
+     "#6B3E75"
+    ],
+    [
+     "Sunset Orange",
+     "#F57C3A"
+    ]
+   ],
+   "charter": {
+    "engine": "the person rebuilt from blocky voxel forms in one handmade material per prompt",
+    "must": "voxel construction + one craft material + a distinct blocky silhouette; the face stays recognizable with glossy living eyes",
+    "forbid": "pixelated flat 2D look, voxel or painted eyes, brand-like block toys"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.5040160642570282,
+   "light": 0.6568627450980392,
+   "dskin": 40.3,
+   "dhair": 69.4,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "هجائن فوكسل",
+   "desc_ar": "نصف صلصال ونصف مكعبات بكسل"
+  },
+  {
+   "id": 28,
+   "slug": "invisible_barrier_pantomime",
+   "en": "Behind the Glass",
+   "fa": "پشت شیشه",
+   "desc": "Squashed against a pane of glass, seen from the other side",
+   "desc_fa": "چسبیده به شیشه، از آن طرف شیشه",
+   "bg": [
+    "Frosted Glass",
+    "#DCE8EF",
+    "a pale frosted glass blue"
+   ],
+   "accents": [
+    [
+     "Cobalt",
+     "#2B59C3"
+    ],
+    [
+     "Coral",
+     "#FF7F6B"
+    ]
+   ],
+   "charter": {
+    "engine": "slapstick against one pane of clear glass between the camera and the character, so the squashed face, palms and breath fog read clearly",
+    "must": "the glass fills the frame in front of the camera with no visible frame or edges, revealed by reflections, fog and smudges; the whole body stays behind it and only the face, palms and fingertips touch it and the contact points flatten exactly on its surface; the face stays recognizable even when squashed",
+    "forbid": "visible glass frames or posts, any body part (feet, shoes) pressed on the glass except face and hands, a body half in front and half behind the glass, invisible or unseen barriers, more than one glass plane, fully hiding the face, cracks or shattering"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.5614035087719299,
+   "light": 0.9,
+   "dskin": 21.5,
+   "dhair": 74.5,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "خلف الزجاج",
+   "desc_ar": "ملتصق بلوح زجاج، من الجهة الأخرى"
+  },
+  {
+   "id": 29,
+   "slug": "classic_slapstick_gags",
+   "en": "Classic Slapstick",
+   "fa": "اسلپ‌استیک کلاسیک",
+   "desc": "Rakes, banana peels and friends",
+   "desc_fa": "شن‌کش، پوست موز و رفقا",
+   "bg": [
+    "Mint Glimmer",
+    "#BDE8D0",
+    "a soft fresh mint"
+   ],
+   "accents": [
+    [
+     "Coral Pop",
+     "#FF6F61"
+    ],
+    [
+     "Butter Yellow",
+     "#F6D55C"
+    ]
+   ],
+   "charter": {
+    "engine": "one visible classic gag object causes the mishap; the joke is the attitude, not the accident",
+    "must": "exactly one gag object that is seen; keyframe just before the peak",
+    "forbid": "invisible objects, screams, terror poses, more than one prop"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.4069767441860465,
+   "light": 0.8254901960784313,
+   "dskin": 27.1,
+   "dhair": 74.1,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "كوميديا جسدية كلاسيكية",
+   "desc_ar": "مدمّات وقشور موز ورفاقها"
+  },
+  {
+   "id": 30,
+   "slug": "claustrophobia_tight_spots",
+   "en": "Tight Spots",
+   "fa": "گیرکردن",
+   "desc": "Squeezed into a tight space",
+   "desc_fa": "توی جای تنگ چپانده شده",
+   "bg": [
+    "Deep Teal",
+    "#1B6B6F",
+    "a deep cool teal"
+   ],
+   "accents": [
+    [
+     "Apricot",
+     "#FFB26B"
+    ],
+    [
+     "Lemon",
+     "#F7E35A"
+    ]
+   ],
+   "charter": {
+    "engine": "fixed situation: squeezed into or stuck in one clearly visible container; the attitude changes every time",
+    "must": "the container is drawn and sized to the body; the face stays outside or behind clear glass and readable",
+    "forbid": "invisible containers, snakes, crushing pain, covering the face"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.5079365079365079,
+   "light": 0.27058823529411763,
+   "dskin": 46.7,
+   "dhair": 40.3,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "أماكن ضيقة",
+   "desc_ar": "محشور في مكان ضيّق"
+  },
+  {
+   "id": 31,
+   "slug": "falling_plummeting",
+   "en": "Falling",
+   "fa": "سقوط",
+   "desc": "Mid-trip or mid-fall",
+   "desc_fa": "وسط زمین خوردن یا افتادن",
+   "bg": [
+    "Burnt Coral",
+    "#D9694F",
+    "a warm toasted coral"
+   ],
+   "accents": [
+    [
+     "Deep Teal",
+     "#1F6F78"
+    ],
+    [
+     "Cream Butter",
+     "#F4E3C1"
+    ]
+   ],
+   "charter": {
+    "engine": "fixed situation: the instant a fall begins, with a visible cause; the attitude changes every time",
+    "must": "the cause of the fall is visible; keyframe just before the peak; the face stays upright or three-quarter and readable",
+    "forbid": "upside-down faces, holes or cliffs on a floorless background, invisible forces, injury"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.03140096618357487,
+   "light": 0.580392156862745,
+   "dskin": 24.2,
+   "dhair": 58.5,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "السقوط",
+   "desc_ar": "في منتصف التعثّر أو السقوط"
+  },
+  {
+   "id": 32,
+   "slug": "hanging_dangling",
+   "en": "Hanging & Dangling",
+   "fa": "آویزان",
+   "desc": "Suspended by one hand or one corner",
+   "desc_fa": "معلق، از یک دست یا یک گوشه",
+   "bg": [
+    "Dark Ocean Blue",
+    "#14456B",
+    "a deep dark ocean blue"
+   ],
+   "accents": [
+    [
+     "Sunshine",
+     "#FFD447"
+    ],
+    [
+     "Coral",
+     "#FF8A65"
+    ]
+   ],
+   "charter": {
+    "engine": "fixed situation: hanging from one clearly visible anchor; the attitude changes every time",
+    "must": "the anchor is drawn and complete in frame; the face stays upright and readable; no great heights implied by invisible scenery",
+    "forbid": "invisible ledges or helicopters, upside-down faces, fear of death, more than two screams in the set"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.5727969348659004,
+   "light": 0.24901960784313726,
+   "dskin": 45.3,
+   "dhair": 36.1,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "التعلّق والتدلّي",
+   "desc_ar": "معلّق بيد واحدة أو بطرف واحد"
+  },
+  {
+   "id": 33,
+   "slug": "impact_punch_thrown_back",
+   "en": "Impact & Knockback",
+   "fa": "ضربه و پرت‌شدن",
+   "desc": "The moment of impact and the bounce back",
+   "desc_fa": "لحظه‌ی برخورد و عقب‌پریدن",
+   "bg": [
+    "Dusty Coral Pink",
+    "#E0968C",
+    "a soft dusty coral pink"
+   ],
+   "accents": [
+    [
+     "Navy",
+     "#22305C"
+    ],
+    [
+     "Lime",
+     "#B5E655"
+    ]
+   ],
+   "charter": {
+    "engine": "fixed situation: a soft, toy-like impact from a visible cartoon source, caught on the instant of contact; the attitude changes every time",
+    "must": "the source is a harmless toy or soft object; the reaction is slapstick and painless; the face stays readable",
+    "forbid": "real violence, another person's body, explosions, electricity, injury, blood"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.019841269841269826,
+   "light": 0.7137254901960784,
+   "dskin": 17.1,
+   "dhair": 54.8,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "الاصطدام والارتداد",
+   "desc_ar": "لحظة الصدمة والارتداد"
+  },
+  {
+   "id": 34,
+   "slug": "tiny_fears_giant_panic",
+   "en": "Tiny Fears, Giant Panic",
+   "fa": "ترس کوچک، وحشت بزرگ",
+   "desc": "A small bug, a frantic escape",
+   "desc_fa": "سوسک کوچک، فرار دیوانه‌وار",
+   "bg": [
+    "Midnight Navy",
+    "#1A2447",
+    "a dark inky navy"
+   ],
+   "accents": [
+    [
+     "Warm Glow",
+     "#FFB547"
+    ],
+    [
+     "Soft Lilac",
+     "#C8A2FF"
+    ]
+   ],
+   "charter": {
+    "engine": "a phobia or a classic bad dream triggered by something tiny and visible; the panic is out of all proportion",
+    "must": "the trigger is visible and harmless; a nightmare twist is welcome when it has a clear cause",
+    "forbid": "meaningless melting or grotesque, giant monsters, darkness that hides the face"
+   },
+   "mode": "gag",
+   "fam": "trouble",
+   "hue": 0.6296296296296297,
+   "light": 0.19019607843137254,
+   "dskin": 39.8,
+   "dhair": 27.9,
+   "wardrobe": "reference",
+   "situational": true,
+   "ar": "مخاوف صغيرة وذعر كبير",
+   "desc_ar": "حشرة صغيرة وهروب جنوني"
+  },
+  {
+   "id": 35,
+   "slug": "knit_crochet_yarn",
+   "en": "Knit & Yarn",
+   "fa": "بافتنی و کاموا",
+   "desc": "A character made of yarn and crochet",
+   "desc_fa": "کاراکتر از کاموا و قلاب‌بافی",
+   "bg": [
+    "Oat Mustard",
+    "#E2B04A",
+    "a warm oat-mustard yellow"
+   ],
+   "accents": [
+    [
+     "Knit Teal",
+     "#2E6F73"
+    ],
+    [
+     "Brick Red",
+     "#C2412D"
+    ]
+   ],
+   "charter": {
+    "engine": "one textile yarn craft (knit, crochet, macramé, embroidery, quilt, tufted knots) rebuilds the whole figure; the craft's own behaviour (unravelling, fuzz, knots slipping) causes the moment",
+    "must": "the hairstyle silhouette and the reference clothing layout survive in yarn; one craft per prompt; distinct silhouette, moment and attitude",
+    "forbid": "stitched, button or bead eyes; replacing the outfit or adding hats and scarves; flat 2D embroidery; gag objects"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.1118421052631579,
+   "light": 0.5882352941176471,
+   "dskin": 31.3,
+   "dhair": 73.6,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "حياكة وصوف",
+   "desc_ar": "شخصية من الصوف والكروشيه"
+  },
+  {
+   "id": 36,
+   "slug": "porcelain_ceramic_lacquer",
+   "en": "Porcelain & Ceramic",
+   "fa": "چینی و سرامیک",
+   "desc": "Glossy, fragile and glazed",
+   "desc_fa": "براق، شکننده، لعاب‌دار",
+   "bg": [
+    "Delft Cobalt",
+    "#3A62B0",
+    "a deep glazed cobalt blue"
+   ],
+   "accents": [
+    [
+     "Antique Gold",
+     "#E8C77A"
+    ],
+    [
+     "Bisque Ivory",
+     "#F2EDE3"
+    ]
+   ],
+   "charter": {
+    "engine": "one rigid fired or lacquered craft (bisque, glaze, kintsugi, Delft, lacquer, cloisonné, stained glass, carved soap) rebuilds the figure; its fragility or finish causes the moment",
+    "must": "the face stays smooth and readable; gold seams, lead lines and patterns stay on clothing and hands; distinct silhouette, moment and attitude",
+    "forbid": "cracks or seams across the face, painted or gem eyes, hard backlight or dramatic specular shadows, breaking that reads as injury, gag objects, statue wording or display bases"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.6101694915254238,
+   "light": 0.4588235294117647,
+   "dskin": 65.1,
+   "dhair": 60.5,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "بورسلين وسيراميك",
+   "desc_ar": "لامع وهشّ ومزجّج"
+  },
+  {
+   "id": 37,
+   "slug": "plush_velvet_mohair",
+   "en": "Plush & Velvet",
+   "fa": "پولیشی و مخملی",
+   "desc": "A soft, fuzzy doll",
+   "desc_fa": "عروسک نرم و پرزدار",
+   "bg": [
+    "Velvet Violet",
+    "#7A5BC7",
+    "a rich soft velvet violet"
+   ],
+   "accents": [
+    [
+     "Blush Pink",
+     "#F4C7D9"
+    ],
+    [
+     "Butter Yellow",
+     "#F2D35B"
+    ]
+   ],
+   "charter": {
+    "engine": "one soft pile textile (mohair, puffer nylon, flock, velvet, teddy fleece, sherpa, satin ribbon, silicone strands, chenille, velvet locks) rebuilds the figure; its softness, static or puffiness causes the moment",
+    "must": "hair keeps its own silhouette; the reference clothing keeps its layout; distinct silhouette, moment and attitude",
+    "forbid": "glass, gem or bead eyes; added scarves, hoodies or hats; straightened hair; gag objects"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.7145061728395062,
+   "light": 0.5686274509803921,
+   "dskin": 76.7,
+   "dhair": 74.6,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "قماش محشو ومخمل",
+   "desc_ar": "دمية ناعمة زغبية"
+  },
+  {
+   "id": 38,
+   "slug": "sweet_glossy_inflatable",
+   "en": "Glossy & Inflatable",
+   "fa": "براق و بادی",
+   "desc": "Jelly, candy and balloon",
+   "desc_fa": "ژله‌ای، آب‌نباتی، بادکنکی",
+   "bg": [
+    "Pool Cyan",
+    "#4FC3E8",
+    "a bright pool-water cyan"
+   ],
+   "accents": [
+    [
+     "Hot Pink",
+     "#FF5E8A"
+    ],
+    [
+     "Sunny Yellow",
+     "#FFE14D"
+    ]
+   ],
+   "charter": {
+    "engine": "one candy, glossy or inflatable toy material (fondant, jelly, latex balloon, pool float, tin wind-up, vinyl, candy shell, gummy, marshmallow, faceted vinyl) rebuilds the figure; its squish, bounce or air causes the moment",
+    "must": "the face stays in a readable opaque version of the material; distinct silhouette, moment and attitude",
+    "forbid": "painted-on eyes, see-through faces, hard caustics or harsh glossy glare, readable print or logos, gag objects"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.5403050108932462,
+   "light": 0.6098039215686275,
+   "dskin": 52.8,
+   "dhair": 72.2,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "لامع ومنفوخ",
+   "desc_ar": "هلام وحلوى وبالون"
+  },
+  {
+   "id": 39,
+   "slug": "paper_wood_nature",
+   "en": "Paper, Wood & Nature",
+   "fa": "کاغذ، چوب و طبیعت",
+   "desc": "Handcraft from natural materials",
+   "desc_fa": "کاردستی از مواد طبیعی",
+   "bg": [
+    "Fern Green",
+    "#5F8F5A",
+    "a calm fern green"
+   ],
+   "accents": [
+    [
+     "Kraft Cream",
+     "#E9D9B8"
+    ],
+    [
+     "Folk Red",
+     "#C8553D"
+    ]
+   ],
+   "charter": {
+    "engine": "one paper, wood, fiber or living-nature craft (papercraft, origami, marbled paper, cut-paper collage, folk wood, moss, carved wood, cardboard, wicker, papier-mâché) rebuilds the figure; the material's own behaviour causes the moment",
+    "must": "fully three-dimensional; the face stays smooth and readable; distinct silhouette, moment and attitude",
+    "forbid": "flat 2D prints or drawings, paper or wooden eyes, readable newspaper text, gag objects"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.31761006289308175,
+   "light": 0.45686274509803926,
+   "dskin": 44.1,
+   "dhair": 51.1,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "ورق وخشب وطبيعة",
+   "desc_ar": "حرفة يدوية من خامات طبيعية"
+  },
+  {
+   "id": 40,
+   "slug": "snack_bodies",
+   "en": "Snack Bodies",
+   "fa": "بدن‌های خوراکی",
+   "desc": "A character made of one snack food, and the joke it causes",
+   "desc_fa": "کاراکتری از یک خوراکی، و شوخی‌ای که همان خوراکی می‌سازد",
+   "bg": [
+    "Neutral Pewter",
+    "#9AA3AE",
+    "a calm neutral pewter gray"
+   ],
+   "accents": [
+    [
+     "Ember",
+     "#D9643A"
+    ],
+    [
+     "Ivory",
+     "#F2EDE3"
+    ]
+   ],
+   "charter": {
+    "engine": "one everyday material that can sculpt a whole person rebuilds the reference completely, face and hands included, keeping the person's own build; the comic moment is caused by that material's own nature",
+    "must": "a single material only; no human skin anywhere; the face sculpted readably in the material, tinted toward the skin tone; the person's own proportions; exaggeration from pose, moment and face",
+    "forbid": "human skin on face or hands, a second material or patches, extreme geometric bodies, detached or extra body parts, melting or dripping without cause, cracks across the face, gag objects, readable text or logos, statue wording or display bases"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.5916666666666668,
+   "light": 0.6431372549019607,
+   "dskin": 31.0,
+   "dhair": 51.1,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أجسام من الوجبات",
+   "desc_ar": "شخصية من وجبة واحدة، والنكتة التي تصنعها"
+  },
+  {
+   "id": 41,
+   "slug": "savage_satire_archetypes",
+   "en": "Savage Satire Types",
+   "fa": "تیپ‌های طعنه‌آمیز",
+   "desc": "Social types, savage and funny",
+   "desc_fa": "تیپ‌های اجتماعی، بی‌رحم و بامزه",
+   "bg": [
+    "Dark Slate Blue",
+    "#34405A",
+    "a cold deep slate blue"
+   ],
+   "accents": [
+    [
+     "Signal Red",
+     "#E8483B"
+    ],
+    [
+     "Tangerine",
+     "#F2A93B"
+    ]
+   ],
+   "charter": {
+    "engine": "a merciless satirical archetype played entirely by the person's own face, posture and body language; the roast is in the attitude, never in mutation",
+    "must": "ruthless but recognizable; one archetype per prompt with a visible trigger moment; L3-heavy; every character wears the signature three-stripe tracksuit and three-stripe sneakers in its own color combination",
+    "forbid": "politics and real groups, mocking skin color, weight or disability, warts, veins, drool, melting faces, dead or empty eyes, second characters, logos or readable text on the tracksuit, torn or messy versions of it"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.6140350877192983,
+   "light": 0.2784313725490196,
+   "dskin": 34.8,
+   "dhair": 28.0,
+   "wardrobe": "signature-tracksuit",
+   "situational": false,
+   "ar": "أنماط ساخرة قاسية",
+   "desc_ar": "أنماط اجتماعية، قاسية ومضحكة"
+  },
+  {
+   "id": 42,
+   "slug": "photo_world_stopmotion_foam",
+   "en": "Photo World: Stop-Motion & Foam",
+   "fa": "دنیای عکس: استاپ‌موشن و فوم",
+   "desc": "Your whole photo as a stop-motion or foam set",
+   "desc_fa": "کل عکست، صحنه‌ی استاپ‌موشن یا فوم",
+   "bg": [
+    "Reference Scene",
+    "",
+    "the reference photo's own scene"
+   ],
+   "accents": [
+    [
+     "Canary",
+     "#FFD93B"
+    ],
+    [
+     "Sage Mist",
+     "#A9C4B0"
+    ]
+   ],
+   "charter": {
+    "engine": "the whole reference photo rebuilt as a stop-motion world: 01–05 absurdist claymation transfers with sculpted ping-pong eyes, 06–10 five soft-foam diorama techniques; camera angle, composition and object layout kept",
+    "must": "the identity of every person; sculpted eyes stay glossy with the reference iris color; the foam guard in every foam material line; the main person head to toe and the clear hero; video-safe lighting",
+    "forbid": "meaningless melting, dot pupils, flat painted eyes, moving, adding or removing elements of the reference, display bases or pedestals, shiny plastic, EVA craft sheets, large sponge holes"
+   },
+   "mode": "style",
+   "fam": "world",
+   "hue": null,
+   "light": null,
+   "dskin": null,
+   "dhair": null,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "عالم الصورة: ستوب موشن وإسفنج",
+   "desc_ar": "صورتك كلها كديكور ستوب موشن أو إسفنج"
+  },
+  {
+   "id": 43,
+   "slug": "wilder_shapes",
+   "en": "Wilder Shapes",
+   "fa": "بدن‌های عجیب‌تر",
+   "desc": "Even stranger body geometry",
+   "desc_fa": "هندسه‌ی بدنِ باز هم عجیب‌تر",
+   "bg": [
+    "Lagoon",
+    "#21BBBB",
+    "a vivid clear lagoon teal"
+   ],
+   "accents": [
+    [
+     "Marigold",
+     "#F2A900"
+    ],
+    [
+     "Coral Red",
+     "#E8505B"
+    ]
+   ],
+   "charter": {
+    "engine": "one extreme whole-body geometry per prompt, readable as a black silhouette at thumbnail size",
+    "must": "the body shape is the joke; the face stays specific and recognizable; the body is described only in geometric and anatomical words (H1)",
+    "forbid": "object nouns or 'like a …' similes for the body shape (wardrobe, bell, lollipop, dice, lightbulb…), head-shape jokes (01), single facial-feature jokes (03/12), triangle bodies (20), repeated body geometry"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.5,
+   "light": 0.4313725490196078,
+   "dskin": 54.1,
+   "dhair": 69.2,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أشكال أغرب",
+   "desc_ar": "هندسة جسد أغرب بعد"
+  },
+  {
+   "id": 44,
+   "slug": "editorial_everyday",
+   "en": "Editorial Everyday",
+   "fa": "ادیتوریال روزمره",
+   "desc": "Dry magazine caricature of everyday moments",
+   "desc_fa": "کاریکاتور مجله‌ای و خشک از لحظه‌های روزمره",
+   "bg": [
+    "Sea Mist Teal",
+    "#8BA8A8",
+    "a quiet misty sea-green gray"
+   ],
+   "accents": [
+    [
+     "Paper Cream",
+     "#F2E8D5"
+    ],
+    [
+     "Brick",
+     "#B5523B"
+    ]
+   ],
+   "charter": {
+    "engine": "restrained, elegant editorial-cartoon proportions with dry wit; the joke is understated",
+    "must": "subtle but unmistakable distortion, deadpan acting, refined materials; shoes may stay understated",
+    "forbid": "slapstick, screaming, sculpted ping-pong eyes, loud colors"
+   },
+   "mode": "gag",
+   "fam": "shape",
+   "hue": 0.5,
+   "light": 0.6019607843137255,
+   "dskin": 32.5,
+   "dhair": 52.3,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "تحريري يومي",
+   "desc_ar": "كاريكاتير مجلات جاف للحظات اليومية"
+  },
+  {
+   "id": 45,
+   "slug": "stuff_bodies",
+   "en": "Stuff Bodies",
+   "fa": "بدن‌های خرت‌وپرتی",
+   "desc": "A character made of one everyday material, and the joke it causes",
+   "desc_fa": "کاراکتری از یک جنس روزمره، و شوخی‌ای که همان جنس می‌سازد",
+   "bg": [
+    "Deep Ocean",
+    "#14366B",
+    "a deep velvety ocean blue"
+   ],
+   "accents": [
+    [
+     "Ember",
+     "#D9643A"
+    ],
+    [
+     "Ivory",
+     "#F2EDE3"
+    ]
+   ],
+   "charter": {
+    "engine": "one everyday material that can sculpt a whole person rebuilds the reference completely, face and hands included, keeping the person's own build; the comic moment is caused by that material's own nature",
+    "must": "a single material only; no human skin anywhere; the face sculpted readably in the material, tinted toward the skin tone; the person's own proportions; exaggeration from pose, moment and face",
+    "forbid": "human skin on face or hands, a second material or patches, extreme geometric bodies, detached or extra body parts, melting or dripping without cause, cracks across the face, gag objects, readable text or logos, statue wording or display bases"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.6015325670498085,
+   "light": 0.24901960784313726,
+   "dskin": 50.4,
+   "dhair": 41.0,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أجسام من الأشياء",
+   "desc_ar": "شخصية من خامة يومية واحدة، والنكتة التي تصنعها"
+  },
+  {
+   "id": 46,
+   "slug": "savage_satire_types_ii",
+   "en": "Savage Satire Types II",
+   "fa": "تیپ‌های طعنه‌آمیز ۲",
+   "desc": "More social types, savage and funny",
+   "desc_fa": "تیپ‌های اجتماعی بیشتر، بی‌رحم و بامزه",
+   "bg": [
+    "Nebula Crimson",
+    "#7A1020",
+    "a deep dark nebula crimson"
+   ],
+   "accents": [
+    [
+     "Signal Red",
+     "#E8483B"
+    ],
+    [
+     "Tangerine",
+     "#F2A93B"
+    ]
+   ],
+   "charter": {
+    "engine": "a merciless satirical archetype played entirely by the person's own face, posture and body language; the roast is in the attitude, never in mutation",
+    "must": "ruthless but recognizable; one archetype per prompt with a visible trigger moment; L3-heavy; every character wears the signature three-stripe tracksuit and three-stripe sneakers in its own color combination",
+    "forbid": "politics and real groups, mocking skin color, weight or disability, warts, veins, drool, melting faces, dead or empty eyes, second characters, logos or readable text on the tracksuit, torn or messy versions of it"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.9748427672955975,
+   "light": 0.2705882352941177,
+   "dskin": 28.0,
+   "dhair": 39.9,
+   "wardrobe": "signature-tracksuit",
+   "situational": false,
+   "ar": "أنماط ساخرة قاسية 2",
+   "desc_ar": "أنماط اجتماعية أخرى، قاسية ومضحكة"
+  },
+  {
+   "id": 47,
+   "slug": "loud_mouths",
+   "en": "Loud Mouths",
+   "fa": "تریبون‌دارها",
+   "desc": "Shouting, blaming and attacking: behaviour satire",
+   "desc_fa": "هوچی‌گری، طلبکاری و حمله: نقد رفتار",
+   "bg": [
+    "Hot Magenta",
+    "#C2185B",
+    "a deep hot magenta"
+   ],
+   "accents": [
+    [
+     "Lemon",
+     "#F4D35E"
+    ],
+    [
+     "Ice Blue",
+     "#9AD1E8"
+    ]
+   ],
+   "charter": {
+    "engine": "journalistic caricature of a loud, outward social behaviour (shouting, blaming, attacking, empty certainty), played by the person's own face and body",
+    "must": "the behaviour is readable from silhouette plus one visible cause; satire of the behaviour, lovable enough that the person laughs at themself",
+    "forbid": "any nationality, migration, religion, gender, party, flag or political symbol; group labels; other people; readable text; mocking skin color, weight or disability"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.9343137254901961,
+   "light": 0.42745098039215684,
+   "dskin": 50.8,
+   "dhair": 63.9,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "أصحاب المنابر",
+   "desc_ar": "صراخ ولوم وهجوم: سخرية من السلوك"
+  },
+  {
+   "id": 48,
+   "slug": "sighs_and_victims",
+   "en": "Sighs & Victims",
+   "fa": "حسرت و قربانی",
+   "desc": "Self-pity, envy and endless complaint",
+   "desc_fa": "خودتحقیری، حسرت و غرغر بی‌پایان",
+   "bg": [
+    "Faded Denim",
+    "#6E85A6",
+    "a soft faded denim blue"
+   ],
+   "accents": [
+    [
+     "Marigold",
+     "#F2A541"
+    ],
+    [
+     "Coral",
+     "#FF7F50"
+    ]
+   ],
+   "charter": {
+    "engine": "journalistic caricature of an inward social behaviour (self-belittling, envy, playing the victim, endless complaint, passivity), played by the person's own face and body",
+    "must": "sad on the surface, funny underneath; the behaviour is readable from silhouette plus one visible cause; never real despair",
+    "forbid": "real grief, illness, injury or poverty; any nationality, migration, religion, gender, party or political symbol; group labels; other people; readable text"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.5982142857142857,
+   "light": 0.5411764705882354,
+   "dskin": 48.1,
+   "dhair": 47.3,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "تحسّر وضحية",
+   "desc_ar": "شفقة على الذات وحسد وشكوى بلا نهاية"
+  },
+  {
+   "id": 49,
+   "slug": "herd_and_claims",
+   "en": "Herd & Claims",
+   "fa": "گله و ادعا",
+   "desc": "Herd thinking, empty claims and borrowed identities",
+   "desc_fa": "گله‌واری، ادعای بی‌پایه و هویت قرضی",
+   "bg": [
+    "Mustard Moss",
+    "#9C9A3A",
+    "a muted mustard moss green"
+   ],
+   "accents": [
+    [
+     "Plum",
+     "#6B2D5C"
+    ],
+    [
+     "Sky Teal",
+     "#4FB3BF"
+    ]
+   ],
+   "charter": {
+    "engine": "journalistic caricature of herd thinking, empty expertise, claiming credit and borrowed identity, played by the person's own face and body",
+    "must": "the claim and the reality are both visible in one frame; satire of the behaviour, lovable enough that the person laughs at themself",
+    "forbid": "any nationality, migration, religion, gender, party, flag or political symbol; group labels; other people; readable text; mocking intelligence through disability"
+   },
+   "mode": "gag",
+   "fam": "type",
+   "hue": 0.16326530612244894,
+   "light": 0.4196078431372549,
+   "dskin": 35.1,
+   "dhair": 61.3,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "القطيع والادعاء",
+   "desc_ar": "تفكير القطيع وادعاءات فارغة وهويات مستعارة"
+  },
+  {
+   "id": 50,
+   "slug": "foam_bricks",
+   "en": "Foam Bricks",
+   "fa": "آجرهای فومی",
+   "desc": "Assembled from soft foam building bricks",
+   "desc_fa": "سرهم‌شده از آجرهای نرم فومی",
+   "bg": [
+    "Nebula Indigo",
+    "#3B2F7A",
+    "a deep nebula indigo"
+   ],
+   "accents": [
+    [
+     "Canary",
+     "#F7D44C"
+    ],
+    [
+     "Coral",
+     "#FF7F50"
+    ]
+   ],
+   "charter": {
+    "engine": "the person assembled from soft matte foam building bricks; the joke comes from assembly logic (a missing brick, a spare brick, bricks lifting apart, snapping back)",
+    "must": "smooth seamless foam face with living E1 eyes; brick colors from the reference clothing; hair keeps its silhouette in studded tiles; one assembly event as the cause",
+    "forbid": "brand names, the classic minifigure shape (cylindrical head, claw hands, printed face), shiny plastic, studs on the face, E2 eyes, other people, readable text"
+   },
+   "mode": "style",
+   "fam": "material",
+   "hue": 0.6933333333333334,
+   "light": 0.3313725490196079,
+   "dskin": 58.7,
+   "dhair": 53.4,
+   "wardrobe": "reference",
+   "situational": false,
+   "ar": "قطع إسفنج",
+   "desc_ar": "مركّب من قطع بناء إسفنجية ناعمة"
+  }
+ ]
+}

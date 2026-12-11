@@ -1,0 +1,37 @@
+[
+ {
+  "id": "hijab",
+  "text": "Keep the reference headwear or hijab exactly as it is, the same shape, folds and color, with no hair generated or shown underneath.",
+  "neg": "visible hair under headwear, removed headwear"
+ },
+ {
+  "id": "glasses",
+  "text": "Keep the reference glasses exactly: the same frame shape, thickness, color and lens tint, worn in the same place.",
+  "neg": "missing glasses, different glasses"
+ },
+ {
+  "id": "bald",
+  "text": "Keep the reference bald or shaved head exactly; add no hair.",
+  "neg": "added hair"
+ },
+ {
+  "id": "shaven",
+  "text": "Keep the face clean-shaven exactly as in the reference; add no beard, mustache or stubble.",
+  "neg": "beard, mustache, stubble"
+ },
+ {
+  "id": "fem",
+  "text": "Keep the reference's feminine features; add no facial hair and no heavier masculine jaw.",
+  "neg": "beard, mustache, masculine jaw"
+ },
+ {
+  "id": "child",
+  "text": "The reference is a child: keep childlike proportions and soft features, with no wrinkles, no adult muscle definition and no facial hair, and keep the humor gentle.",
+  "neg": "wrinkles, aged face, adult muscles, facial hair"
+ },
+ {
+  "id": "marks",
+  "text": "Keep every visible mole, scar, freckle pattern, dimple and tooth gap in its exact place.",
+  "neg": "removed moles, removed scars, perfect teeth"
+ }
+]

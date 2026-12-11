@@ -1,0 +1,2 @@
+const SENT=s=>s.split(/(?<=[.;])\s+/).filter(Boolean);
+function hlText(p,txt){const body=norm(p.body);let k=0;const h=SENT(txt).map(s=>{const hit=!body.includes(norm(s).replace(/[.;]$/,""));if(hit)k++;return hit?`<mark class="chg">${esc(s)}</mark>`:esc(s)}).join(" ");return {h,k}}

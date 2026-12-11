@@ -1,0 +1,51 @@
+const NEG="cut, jump cut, scene change, background change, camera move, new objects, extra people, face change, identity change, added beard, added hair, deformed hands, melting, flicker, pedestal, plinth, display base, text, watermark";
+
+function defComp(p){const c=CATS[p.cat];return {L:p.L,E:p.E,bg:"solid",custom:"#F2C94C",ward:(S.ref==="face"&&p.fmt!=="scene")?(c.wardrobe==="signature-tracksuit"?"signature":"fallback"):(c.wardrobe==="signature-tracksuit"?"signature":"reference")}}
+function compOf(p){return Object.assign(defComp(p),S.comp[p.id]||{})}
+function applyWard(b,mode,sig,p,cp){
+  if(p.fmt==="scene")return b;
+  b=b.replace(/ ?Outfit: [^.]*\./,"");
+  const eye=b.search(/The eyes stay photoreal|Sculpted caricature eyes/);
+  if(mode==="reference"){
+    b=b.replace("age and accessories of the reference; only the outfit is replaced by the signature tracksuit described below.","age, clothing and accessories of the reference.");
+    return b}
+  b=b.replace("age, clothing and accessories of the reference.","age and accessories of the reference; only the outfit is replaced by the one described below.")
+     .replace("only the outfit is replaced by the signature tracksuit described below.","only the outfit is replaced by the one described below.")
+     .replace(", and the clothing keeps its design and layout.",".");
+  const o=mode==="fallback"?FALLBACK:mode==="signature"?sigOutfit(sig):genOutfit(mode,p,cp||compOf(p));
+  const i=b.search(/The eyes stay photoreal|Sculpted caricature eyes/);
+  return i>0?b.slice(0,i)+o+" "+b.slice(i):b+" "+o;
+}
+const CMAT={"felt": "Skin, hair, body and clothing in soft handmade felt with fine wool fibers, visible hand-stitched seams and a gently fuzzy matte surface, with subtle handcrafted imperfections.", "clay": "Skin, hair, body and clothing in smooth matte polymer clay with soft hand-sculpted forms, faint fingerprint impressions and subtle handcrafted imperfections.", "3d": "Skin, hair, body and clothing as a high-end 3D animated-film character: smooth soft-shaded surfaces, gently stylized fabric folds and a subtle subsurface glow on the skin, clean and polished, never plastic-shiny.", "foam": "Skin, hair, body and clothing in fine open-cell soft foam with tiny visible pores, a matte velvety surface and soft rounded edges, gently compressible; elegant, never shiny plastic, never a flat EVA craft sheet, never large sponge holes.", "clayfelt": "Skin, face and hair in smooth matte polymer clay with faint fingerprint impressions; all clothing in soft handmade felt with fine wool fibers and visible hand-stitched seams; any held object in matte clay.", "foamfelt": "Skin, face, body and clothing in fine open-cell soft foam with a matte velvety surface and soft rounded edges, never shiny plastic or flat EVA sheet; the hair in fuzzy needle-felted wool.", "3dfoam": "Skin, face and hair as a high-end 3D animated-film character with smooth soft-shaded surfaces; all clothing in fine open-cell soft foam with a matte velvety surface and soft rounded edges, never shiny plastic or flat EVA sheet; any held object in the same 3D-film style.", "feltclay": "Body, hair and clothing in soft handmade felt with fine wool fibers and visible hand-stitched seams; the face and skin in smooth matte polymer clay; any held object in felt."};
+const CMATK=["lib","felt","clay","3d","foam","clayfelt","foamfelt","3dfoam","feltclay"];
+const matOK=p=>p.fmt!=="scene"&&p.cat!==40&&p.cat!==45;
+const matStyle=p=>(CATS[p.cat]||{}).mode!=="gag";
+function applyMat(b,m){const t=CMAT[m];if(!t)return b;
+  const g=b.match(/((?:anime|2D) eyes\.)\s+([\s\S]*?)\s+(Premium cinematic)/);
+  if(/Material: /.test(b)&&new RegExp("Material: [\\s\\S]*?(?=\\s(?:Any existing hair|Silhouette:|Every person|Caricature:|Construction:|Moment:|Attitude:|Outfit:|The eyes stay|Sculpted caricature|Premium cinematic|Full body head))").test(b)){return b.replace(/Material: [\s\S]*?(?=\s(?:Any existing hair|Silhouette:|Every person|Caricature:|Construction:|Moment:|Attitude:|Outfit:|The eyes stay|Sculpted caricature|Premium cinematic|Full body head))/,"Material: "+t)}
+  if(g&&g[2]&&!/^(The eyes|Sculpted)/.test(g[2]))return b.replace(g[0],g[1]+" "+t+" "+g[3]);
+  return b.replace(/((?:anime|2D) eyes\.)/,"$1 Character material (overrides any other material mentioned): "+t)}
+function compose(p,cp){
+  cp=cp||compOf(p);let b=p.body;
+  if(cp.L!==p.L){b=b.replace(/(gently|boldly|ruthlessly) exaggerate/,ADV[cp.L]).replace(" to the edge of absurdity","");
+    if(cp.L==="L3")b=b.replace("of this specific face","of this specific face to the edge of absurdity")}
+  if(cp.E!==p.E){b=cp.E==="E2"?b.replace(/The eyes stay photoreal and alive:[^.]*\./,E2):b.replace(/Sculpted caricature eyes:[^.]*\./,E1)}
+  if(p.fmt!=="scene"){
+    if(SCENE[cp.bg]&&p.bgc&&b.includes(p.bgc))b=b.replace(p.bgc,SCENE[cp.bg](SH(p.scene))+" "+HERO);
+    else if(cp.bg==="custom"){const sp=SIGPAL.find(k=>PAL[k].bg===cp.custom),nm=sp?PAL[sp].bn:"custom "+cp.custom.toUpperCase();
+      if(/Solid [^.(]+ background \([^)]*\)/.test(b))b=b.replace(/Solid [^.(]+ background \([^)]*\)/,`Solid ${nm} background (${cp.custom.toUpperCase()})`);
+      else if(p.bgc&&b.includes(p.bgc))b=b.replace(p.bgc,`Solid ${nm} background (${cp.custom.toUpperCase()}), completely flat and uniform, no scenery, no motion lines, no motion blur, centered full-body studio render.`)}
+  }
+  if(cp.mat&&cp.mat!=="lib"&&matOK(p))b=applyMat(b,cp.mat);
+  if(GENW.includes(cp.ward)&&!WARDS(p).includes(cp.ward))cp=Object.assign({},cp,{ward:"reference"});
+  b=applyWard(b,cp.ward,S.sig,p,cp);
+  if(teeHasText(cp))b=b.replace(/no readable text/g,"no other readable text");
+  b=withLocks(b);
+  return b.replace(/\s+/g," ").trim();
+}
+const wc=s=>s.split(/\s+/).filter(Boolean).length;
+function recRun(p,cp,txt){S.runs[p.id]={h:fnv(txt),v:DATA.generated,app:APPV,L:cp.L,E:cp.E,bg:cp.bg==="custom"?cp.custom:cp.bg,ward:cp.ward,seed:GENW.includes(cp.ward)?seedOf(p,cp):null,M:S.model,t:new Date().toISOString().slice(0,16)};save();return txt}
+function copyRun(p,cp,pk){cp=cp||compOf(p);const txt=pk?outFmt(compose(p,cp),S.dfmt==="comfy"?"compact":S.dfmt):outFmt(compose(p,cp));recRun(p,cp,txt);copy(pk?pack(p,txt):txt)}
+const pack=(p,txt)=>`PROMPT (${p.id})\n${txt}\n\nEND-FRAME EDIT\n${p.end}${/^Outfit: /m.test(txt)||txt.includes(" Outfit: ")?" The outfit, its pattern and colors stay exactly the same.":""}\n\nMOTION\n${p.motion}\n\nNEGATIVE\n${teeHasText(compOf(p))?NEG.replace(", text,",","):NEG}`;
+
+/* ---------- scoring ---------- */

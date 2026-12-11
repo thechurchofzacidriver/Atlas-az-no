@@ -1,0 +1,45 @@
+const PAL={
+ sorbet:{fa:"سوربه‌ی پاستلی",en:"Pastel Sorbet",g:"pastel",c:[["powder pink","#F4C7D0"],["pistachio","#CFE3B8"],["butter yellow","#F6E3A1"]]},
+ lilac:{fa:"یاسی و مریم‌گلی",en:"Lilac & Sage",g:"pastel",c:[["lilac","#C7B3E5"],["sage green","#A8BFA0"],["ivory","#F6F1E4"]]},
+ mint:{fa:"نعنا و شکلات",en:"Mint Chip",g:"pastel",c:[["mint","#A8E0C8"],["chocolate brown","#5A3B2E"],["cream","#F3EBDD"]]},
+ butter:{fa:"کره و جین",en:"Butter & Denim",g:"pastel",c:[["butter yellow","#F3DE8A"],["denim blue","#4A6FA5"],["off-white","#F5F2EA"]]},
+ coral:{fa:"مرجان و ساحل",en:"Coral Reef",g:"coral",c:[["coral","#F2786A"],["sand","#E9D6BC"],["deep teal","#1F5E63"]]},
+ peach:{fa:"هلو و زیتونی",en:"Peach & Olive",g:"coral",c:[["peach","#F6B38E"],["olive green","#6B7A3A"],["cream","#F3EBDD"]]},
+ terra:{fa:"تراکوتا و آسمانی",en:"Terracotta Sky",g:"coral",c:[["terracotta","#C8603F"],["powder blue","#AFC8E2"],["oat","#E4D7BE"]]},
+ oldmoney:{fa:"اولد مانی",en:"Old Money",g:"classic",c:[["cream","#EFE6D2"],["navy","#1F2F5C"],["camel","#B88A5A"]]},
+ berry:{fa:"شرابی و صورتی",en:"Berry Café",g:"classic",c:[["burgundy","#6E1F2E"],["blush pink","#E8B4B8"],["ivory","#F6F1E4"]]},
+ mono:{fa:"مونوکروم",en:"Monochrome",g:"classic",c:[["charcoal","#2E2E33"],["dove grey","#9A9AA0"],["off-white","#F5F2EA"]]},
+ forest:{fa:"کلبه‌ی جنگلی",en:"Forest Cabin",g:"earth",c:[["forest green","#2F5D46"],["rust","#B5532F"],["oat","#E4D7BE"]]},
+ mocha:{fa:"موکا",en:"Mocha",g:"earth",c:[["chocolate brown","#5A3B2E"],["mocha","#A27B5C"],["ecru","#EDE3D1"]]},
+ nautical:{fa:"دریایی",en:"Nautical",g:"bold",c:[["cobalt blue","#2D5DA8"],["white","#F5F5F2"],["tomato red","#E2483A"]]},
+ citrus:{fa:"مرکباتی",en:"Citrus Pop",g:"bold",c:[["tangerine","#F28C28"],["lemon yellow","#F2D64B"],["cobalt blue","#2D5DA8"]]},
+ mustard:{fa:"خردلی و فیروزه‌ای",en:"Mustard Teal",g:"bold",c:[["mustard","#D9A62E"],["teal","#1F7A7A"],["ecru","#EDE3D1"]]}};
+/* app 1.16 signature palettes "Reef & Nebula": c = outfit colours, bg = the matching custom background (ΔE skin ≥ 35, hair ≥ 40) */
+Object.assign(PAL,{
+ reef:{fa:"صخره‌ی مرجانی",en:"Coral Reef",g:"sig",bg:"#1F7F86",bn:"reef teal",c:[["coral","#FF7F50"],["ice blue","#CFE8F0"],["deep teal","#1F5E63"]]},
+ nebula:{fa:"سحابی",en:"Nebula",g:"sig",bg:"#4B2A78",bn:"nebula violet",c:[["rose pink","#F88484"],["lavender","#C9B6EC"],["midnight navy","#0B1D33"]]},
+ ocean:{fa:"اعماق اقیانوس",en:"Deep Ocean",g:"sig",bg:"#14366B",bn:"deep ocean blue",c:[["ice blue","#BFE3F2"],["coral","#FF7F50"],["sand","#E9D6BC"]]},
+ sunset:{fa:"غروب مرجانی",en:"Coral Sunset",g:"sig",bg:"#5A2A5E",bn:"dusk plum",c:[["coral pink","#F88484"],["tangerine","#FF9F5A"],["crimson","#C8384B"]]},
+ abyss:{fa:"ژرفا و کف دریا",en:"Abyss & Seafoam",g:"sig",bg:"#81F0D0",bn:"seafoam",c:[["abyss navy","#0B1D33"],["coral","#FF7F50"],["ivory","#F6F1E4"]]}});
+const SIGPAL=["reef","nebula","ocean","sunset","abyss"];
+const palWeek=()=>{const d=new Date(),n=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5/7);return SIGPAL[n%SIGPAL.length]};
+const palChip=(k,attr,on)=>`<button class="palbtn" ${attr} aria-pressed="${on}" title="${esc(PAL[k].en)}"><i>${PAL[k].bg?`<b style="background:${PAL[k].bg}"></b>`:""}${PAL[k].c.map(c=>`<b style="background:${c[1]}"></b>`).join("")}</i>${esc((PAL[k][S.lang]||PAL[k].en))}</button>`;
+function sigPalRow(p,cp){return `<div class="crow"><span class="lbl" title="${esc(t("sigPalH"))}">${t("sigPal")}</span><div class="palrow">${SIGPAL.map(k=>palChip(k,`data-sp="${k}"`,cp.bg==="custom"&&cp.custom===PAL[k].bg&&S.pal===k)).join("")}</div></div><div class="help">${t("sigPalH")}</div>`}
+const PALG=[["any","همه","Any"],["sig","امضادار","Signature"],["pastel","پاستلی","Pastel"],["coral","مرجانی","Coral"],["classic","کلاسیک","Classic"],["earth","خاکی","Earthy"],["bold","پرانرژی","Bold"]];
+const GENW=["knit","oversize","drape","tee","closet"];   /* closet last: keeps the seeds of locked designs stable */
+/* E3 closet (app 1.7): every piece chosen on its own or drawn ("any"); same pools in the drawer and the workshop.
+   Random draws skip the skirt (only when picked) so a random outfit never imposes it. */
+const CL={
+ top:[["shirt","پیراهن","Shirt","a button-up shirt{c}"],["tee","تی‌شرت","T-shirt","a crew-neck T-shirt{c}"],["sweater","پلیور","Sweater","a knitted crew-neck sweater{c}"],["cardigan","ژاکت","Zip jacket","a zip-up knitted jacket{c}"],
+  ["blazer","کت","Blazer","a tailored blazer{c} over a plain tee"],["puffer","کاپشن","Puffer","a padded puffer jacket{c}"],["coat","پالتو","Overcoat","a long wool overcoat{c}"],["hoodie","هودی","Hoodie","a hoodie{c}"]],
+ bot:[["trousers","شلوار","Trousers","straight tailored trousers{c}"],["jeans","جین","Jeans","denim jeans{c}"],["shorts","شلوارک","Shorts","knee-length shorts{c}"],["skirt","دامن","Skirt","a midi skirt{c}",1],["fashion","شلوار فشن","Fashion trousers","statement wide-leg fashion trousers{c}"]],
+ shoe:[["three","کتانی سه‌خط","3-stripe sneakers","three-stripe athletic sneakers{c}"],["boots","پوتین","Boots","lace-up boots{c}"],["leather","کفش چرمی","Leather shoes","polished leather derby shoes{c}"],["loafer","لوفر","Loafers","leather loafers{c}"],["chunky","کتانی درشت","Chunky sneakers","chunky platform sneakers{c}"],["sandal","صندل","Sandals","strappy sandals{c}"]],
+ sty:[["minimal","مینیمال","Minimal","a clean minimal look","clean lines, no prints, everything neatly fitted"],
+  ["classic","کلاسیک","Classic","a classic polished look","crisp tailoring with a neat collar and cuffs"],
+  ["street","خیابانی","Streetwear","a relaxed streetwear look","a relaxed fit, sleeves pushed up, a casual layered feel"],
+  ["oversize","اورسایز واقعی","True oversize","a true oversized look","truly oversized garments with dropped shoulders, voluminous sleeves, a relaxed drooping neckline and an asymmetric layered hem, all finished and well made, the fabric pooling at the wrists and ankles while the body shape still reads underneath"],
+  ["decon","دیکانستراکت","Deconstructed","a deconstructed postmodern look","finished designer garments with a deconstructed cut: an off-kilter asymmetric line, one sleeve longer than the other, a visible decorative seam detail; every piece complete and well made, never unfinished or half-sewn"],
+  ["avant","رن‌وی آوانگارد","Avant-garde runway","an avant-garde runway look","sculptural exaggerated volumes, architectural shoulders and a dramatic runway silhouette"],
+  ["messy","شلخته‌ی عمدی","Deliberately messy","a deliberately mismatched fashion look","complete, well-made pieces that seem unrelated on purpose: clashing prints, a formal piece paired with a sporty one, unexpected color pairs and off proportions, yet the whole outfit reads as one intentional, harmonious and stylish look; nothing unfinished, torn, half-sewn or in mid-fitting"]]};
+const CLS=["top","bot","shoe","sty"];
+function closetUI(){const cl=S.cl||{};return CLS.map(k=>`<div class="crow"><span class="lbl">${t("cl_"+k)}</span><div class="seg wrap">${[["any","🎲","🎲"],...CL[k]].map(x=>`<button data-cl="${k}:${x[0]}" aria-pressed="${(cl[k]||"any")===x[0]}">${esc(x[0]==="any"?t("clAny"):S.lang==="fa"?x[1]:x[2])}</button>`).join("")}</div></div>`).join("")}
